@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURYONIC ENERGY | Payment Receipts</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.png">
+<style>
+.receipt-shell{max-width:1100px;margin:auto}.receipt-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.receipt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.receipt-grid label{display:block;font-size:13px;margin:0 0 5px}
+.receipt-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.receipt-table-wrap{overflow-x:auto}
+.receipt-table{width:100%;border-collapse:collapse;min-width:760px}.receipt-table th,.receipt-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.receipt-table th{background:#f4f8f6}
+.receipt-message{font-size:14px}.receipt-error{color:#a52222}.receipt-ok{color:#137a45}.receipt-nav{display:flex;gap:8px;flex-wrap:wrap}.receipt-nav a{padding:9px 12px;background:#f0f6f2;border-radius:9px;color:#145b37;text-decoration:none;font-weight:700}
+.receipt-stat{background:#f4f8f6;padding:14px;border-radius:12px;margin:12px 0}.receipt-stat strong{font-size:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="index.html"><img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png"></a>
+<nav class="receipt-nav"><a href="admin.html">Admin Dashboard</a><a href="admin-customers.html">Customers</a><a href="site-visits.html">Site Visits</a><a href="index.html">Website</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap"><span class="pill">PRIVATE ADMIN</span><h1>Payment Receipt Management</h1><p class="lead" style="margin-left:0">Record customer payments and generate branded PDF receipts.</p></div></section>
+<section class="section"><div class="wrap receipt-shell">
+<div class="receipt-panel" id="loginPanel"><h2>Admin Login</h2><form id="loginForm" class="receipt-grid">
+<div><label for="email">Email</label><input class="field" id="email" type="email" required autocomplete="username"></div>
+<div><label for="password">Password</label><input class="field" id="password" type="password" required autocomplete="current-password"></div>
+<div style="align-self:end"><button class="btn" type="submit">Sign In</button></div>
+</form><p id="loginMessage" class="receipt-message" aria-live="polite"></p></div>
+<div id="appPanel" hidden>
+<div class="receipt-panel">
+<div class="receipt-toolbar"><div><h2>Create Payment Receipt</h2><p class="small">Save each payment separately. A PDF receipt will be generated after saving.</p></div><button class="btn outline" id="logoutButton" type="button">Sign Out</button></div>
+<form id="receiptForm">
+<div class="receipt-grid">
+<div><label for="customer">Customer *</label><select class="field" id="customer" required><option value="">Select customer</option></select></div>
+<div><label for="amount">Amount received (₹) *</label><input class="field" id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 25000"></div>
+<div><label for="paymentDate">Payment date *</label><input class="field" id="paymentDate" type="date" required></div>
+<div><label for="paymentMode">Payment mode *</label><select class="field" id="paymentMode" required><option value="upi">UPI</option><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="cheque">Cheque</option><option value="other">Other</option></select></div>
+<div><label for="reference">Transaction / UTR / cheque number</label><input class="field" id="reference" maxlength="100" placeholder="Optional reference"></div>
+<div><label for="notes">Notes</label><input class="field" id="notes" maxlength="500" placeholder="Advance / milestone / final payment"></div>
+</div>
+<p class="small">This receipt records the payment entry. It does not automatically change the customer's deal amount or CRM balance.</p>
+<button class="btn" id="saveButton" type="submit">Save & Generate PDF Receipt</button>
+<p id="formMessage" class="receipt-message" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="receipt-panel">
+<div class="receipt-toolbar"><h2>Receipt History</h2><input class="field" id="searchReceipts" type="search" placeholder="Search receipt, customer or mobile"></div>
+<div class="receipt-stat">Total receipts: <strong id="receiptCount">0</strong> &nbsp; | &nbsp; Total recorded: <strong id="receiptTotal">₹0</strong></div>
+<p id="historyMessage" class="receipt-message" aria-live="polite">Loading receipts…</p>
+<div class="receipt-table-wrap"><table class="receipt-table"><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Mode / Reference</th><th>Amount</th><th>PDF</th></tr></thead><tbody id="receiptRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+</div>
+</div>
+</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="payment-receipts.js?v=1"></script>
+</body></html>
