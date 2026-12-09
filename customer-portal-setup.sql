@@ -1,25 +1,12 @@
--- SURYONIC ENERGY Customer Portal: safe, read-only project tracking
--- Run this entire script once in Supabase SQL Editor.
--- Customers can only read the tracking snapshot for the email on their signed-in account.
--- Private admin_notes and internal enquiry messages are deliberately NOT copied.
+-- SURYONIC ENERGY Customer Portal: email OR verified mobile OTP access.
+-- Run this updated script in Supabase SQL Editor after enabling Phone Auth.
+-- Customer-facing snapshot excludes private admin_notes and internal messages.
 
-CREATE TABLE IF NOT EXISTS public.customer_portal_tracking (
-  id uuid PRIMARY KEY,
-  customer_email text NOT NULL,
-  customer_name text,
-  mobile text,
-  city text,
-  service text,
-  system_size_kw numeric,
-  enquiry_status text,
-  installation_stage text,
-  installation_date date,
-  installation_completed_date date,
-  deal_amount numeric(12,2) NOT NULL DEFAULT 0,
-  advance_payment numeric(12,2) NOT NULL DEFAULT 0,
-  payment_status text,
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
+ALTER TABLE public.customer_portal_tracking
+  ALTER COLUMN customer_email DROP NOT NULL;
+
+ALTER TABLE public.customer_portal_tracking
+  ADD COLUMN IF NOT EXISTS customer_phone text;
 
 ALTER TABLE public.customer_portal_tracking ENABLE ROW LEVEL SECURITY;
 
@@ -27,7 +14,19 @@ DROP POLICY IF EXISTS customer_read_own_tracking ON public.customer_portal_track
 CREATE POLICY customer_read_own_tracking
 ON public.customer_portal_tracking
 FOR SELECT TO authenticated
-USING (lower(customer_email) = lower(coalesce(auth.jwt()->>'email','')));
+USING (
+  (
+    customer_email IS NOT NULL
+    AND lower(customer_email) = lower(coalesce(auth.jwt()->>'email',''))
+  )
+  OR
+  (
+    customer_phone IS NOT NULL
+    AND right(regexp_replace(customer_phone, '\D', '', 'g'), 10)
+        = right(regexp_replace(coalesce(auth.jwt()->>'phone',''), '\D', '', 'g'), 10)
+    AND length(regexp_replace(coalesce(auth.jwt()->>'phone',''), '\D', '', 'g')) >= 10
+  )
+);
 
 REVOKE ALL ON public.customer_portal_tracking FROM anon, authenticated;
 GRANT SELECT ON public.customer_portal_tracking TO authenticated;
@@ -44,14 +43,18 @@ BEGIN
     RETURN OLD;
   END IF;
 
-  IF NEW.email IS NOT NULL AND btrim(NEW.email) <> '' THEN
+  IF (NEW.email IS NOT NULL AND btrim(NEW.email) <> '')
+     OR (NEW.mobile IS NOT NULL AND btrim(NEW.mobile) <> '') THEN
     INSERT INTO public.customer_portal_tracking (
-      id, customer_email, customer_name, mobile, city, service,
+      id, customer_email, customer_phone, customer_name, mobile, city, service,
       system_size_kw, enquiry_status, installation_stage,
       installation_date, installation_completed_date,
       deal_amount, advance_payment, payment_status, updated_at
     ) VALUES (
-      NEW.id, lower(btrim(NEW.email)), NEW.name, NEW.mobile, NEW.city, NEW.service,
+      NEW.id,
+      nullif(lower(btrim(coalesce(NEW.email,''))), ''),
+      nullif(btrim(coalesce(NEW.mobile,'')), ''),
+      NEW.name, NEW.mobile, NEW.city, NEW.service,
       NEW.system_size_kw, NEW.status, NEW.installation_stage,
       NEW.installation_date, NEW.installation_completed_date,
       coalesce(NEW.deal_amount,0), coalesce(NEW.advance_payment,0),
@@ -59,6 +62,7 @@ BEGIN
     )
     ON CONFLICT (id) DO UPDATE SET
       customer_email = EXCLUDED.customer_email,
+      customer_phone = EXCLUDED.customer_phone,
       customer_name = EXCLUDED.customer_name,
       mobile = EXCLUDED.mobile,
       city = EXCLUDED.city,
@@ -84,23 +88,28 @@ CREATE TRIGGER customer_enquiry_portal_sync
 AFTER INSERT OR UPDATE OR DELETE ON public.customer_enquiries
 FOR EACH ROW EXECUTE FUNCTION public.sync_customer_portal_tracking();
 
--- Backfill existing customer enquiries that already have an email address.
+-- Backfill existing enquiry records that have an email OR mobile number.
 INSERT INTO public.customer_portal_tracking (
-  id, customer_email, customer_name, mobile, city, service,
+  id, customer_email, customer_phone, customer_name, mobile, city, service,
   system_size_kw, enquiry_status, installation_stage,
   installation_date, installation_completed_date,
   deal_amount, advance_payment, payment_status, updated_at
 )
 SELECT
-  id, lower(btrim(email)), name, mobile, city, service,
+  id,
+  nullif(lower(btrim(coalesce(email,''))), ''),
+  nullif(btrim(coalesce(mobile,'')), ''),
+  name, mobile, city, service,
   system_size_kw, status, installation_stage,
   installation_date, installation_completed_date,
   coalesce(deal_amount,0), coalesce(advance_payment,0),
   payment_status, now()
 FROM public.customer_enquiries
-WHERE email IS NOT NULL AND btrim(email) <> ''
+WHERE (email IS NOT NULL AND btrim(email) <> '')
+   OR (mobile IS NOT NULL AND btrim(mobile) <> '')
 ON CONFLICT (id) DO UPDATE SET
   customer_email = EXCLUDED.customer_email,
+  customer_phone = EXCLUDED.customer_phone,
   customer_name = EXCLUDED.customer_name,
   mobile = EXCLUDED.mobile,
   city = EXCLUDED.city,
