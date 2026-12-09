@@ -93,6 +93,7 @@
   updateDateReport();
   renderFollowups();
   renderBusinessSummary();
+  renderMonthlySalesReport();
 
   msg('dashboardMessage',rows.length+' enquiry record(s) loaded.','admin-ok');
  }
@@ -137,6 +138,26 @@
   $('todayFollowupCount').textContent=todayFollowups;
   $('monthDealValue').textContent=money(monthDeals);
   $('allTimeRevenue').textContent=money(totalRevenue);
+ }
+
+ function renderMonthlySalesReport(){
+  const target=$('monthlySalesRows');
+  if(!target)return;
+  const now=new Date();
+  const months=[];
+  for(let offset=11;offset>=0;offset--){
+   const d=new Date(now.getFullYear(),now.getMonth()-offset,1);
+   const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+   const monthRows=rows.filter(r=>String(r.created_at||'').slice(0,7)===key);
+   const converted=monthRows.filter(r=>r.status==='converted').length;
+   const installed=monthRows.filter(r=>r.status==='installed').length;
+   const dealValue=monthRows.filter(r=>['converted','installed'].includes(r.status))
+    .reduce((sum,r)=>sum+Number(r.deal_amount||0),0);
+   months.push({label:d.toLocaleDateString('en-IN',{month:'short',year:'numeric'}),count:monthRows.length,converted,installed,dealValue});
+  }
+  target.innerHTML=months.map(m=>'<tr><td><strong>'+esc(m.label)+'</strong></td>'+
+   '<td>'+m.count+'</td><td>'+m.converted+'</td><td>'+m.installed+'</td>'+
+   '<td><strong>'+money(m.dealValue)+'</strong></td></tr>').join('');
  }
 
  function renderFollowups(){
@@ -308,6 +329,7 @@
   updateDateReport();
   renderFollowups();
   renderBusinessSummary();
+  renderMonthlySalesReport();
 
   msg('dashboardMessage','Customer record updated successfully.','admin-ok');
  }
@@ -341,6 +363,7 @@
   updateCounts();
   updateDateReport();
   renderBusinessSummary();
+  renderMonthlySalesReport();
 
   msg('dashboardMessage','Enquiry deleted successfully.','admin-ok');
  }
