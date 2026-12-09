@@ -85,6 +85,7 @@
   }
 
   rows=data||[];
+  renderQuoteCustomers();
   renderRows();
   updateCounts();
   updateDateReport();
@@ -392,6 +393,97 @@
 
  $('searchEnquiries').addEventListener('input',renderRows);
  $('reportDate').addEventListener('change',updateDateReport);
+
+
+ // QUOTATION SYSTEM
+ let lastQuoteBlob=null;
+ const quoteEl=id=>document.getElementById(id);
+ const quoteMoney=value=>'₹'+Number(value||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+ function subsidyForKw(kw){
+  const n=Math.floor(Number(kw)||0);
+  if(n<1)return {central:0,state:0,total:0};
+  const central=Math.min(n,2)*30000+Math.min(Math.max(n-2,0),1)*18000;
+  const state=Math.min(n,2)*10000;
+  return {central,state,total:Math.min(central+state,98000)};
+ }
+ function updateQuoteEstimate(){
+  const kw=Number(quoteEl('quoteKw').value)||0;
+  const price=Number(quoteEl('quotePrice').value)||0;
+  const eligible=quoteEl('quoteType').value==='residential';
+  const s=eligible?subsidyForKw(kw):{central:0,state:0,total:0};
+  quoteEl('quoteSubsidy').textContent=quoteMoney(s.total);
+  quoteEl('quoteNet').textContent=quoteMoney(Math.max(0,price-s.total));
+  quoteEl('quoteBreakdown').textContent=eligible?'Central subsidy: '+quoteMoney(s.central)+' | Bihar state assistance: '+quoteMoney(s.state)+' (estimated)':'Subsidy not calculated: selected installation type is not eligible for this estimate.';
+ }
+ function renderQuoteCustomers(){
+  const select=quoteEl('quoteCustomer');if(!select)return;
+  const current=select.value;
+  select.innerHTML='<option value="">Select customer</option>'+rows.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name||'Customer')+' — '+esc(r.mobile||'')+' — '+esc(r.system_size_kw||'')+' kW</option>').join('');
+  if(rows.some(r=>r.id===current))select.value=current;
+ }
+ function fillQuoteCustomer(){
+  const r=rows.find(x=>x.id===quoteEl('quoteCustomer').value);if(!r)return;
+  quoteEl('quoteName').value=r.name||'';quoteEl('quoteMobile').value=r.mobile||'';
+  quoteEl('quoteCity').value=r.city||'';quoteEl('quoteKw').value=Number(r.system_size_kw)||1;updateQuoteEstimate();
+ }
+ async function quoteLogoData(){
+  try{const response=await fetch('assets/logo.png');if(!response.ok)return null;const blob=await response.blob();
+   return await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>resolve(null);reader.readAsDataURL(blob);});
+  }catch(e){return null;}
+ }
+ async function generateQuotation(){
+  const name=quoteEl('quoteName').value.trim(),mobile=quoteEl('quoteMobile').value.trim(),city=quoteEl('quoteCity').value.trim();
+  const kw=Number(quoteEl('quoteKw').value),price=Number(quoteEl('quotePrice').value);
+  if(!name||!mobile||!Number.isInteger(kw)||kw<1||kw>20||!Number.isFinite(price)||price<=0){msg('quoteMessage','Select a customer and enter a valid whole-number kW size and quotation price.','admin-error');return;}
+  if(!window.jspdf?.jsPDF){msg('quoteMessage','PDF library did not load. Refresh and try again.','admin-error');return;}
+  const eligible=quoteEl('quoteType').value==='residential',s=eligible?subsidyForKw(kw):{central:0,state:0,total:0},net=Math.max(0,price-s.total);
+  const {jsPDF}=window.jspdf,pdf=new jsPDF(),logo=await quoteLogoData();
+  if(logo){try{pdf.addImage(logo,'PNG',14,12,28,24);}catch(e){}}
+  pdf.setFont('helvetica','bold');pdf.setFontSize(19);pdf.text('SURYONIC ENERGY',48,22);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text('Solar Installation Quotation',48,29);
+  pdf.text('Email: suryonicenergy@gmail.com | Phone: +91 8797711255',48,36);
+  pdf.setDrawColor(30,110,70);pdf.line(14,43,196,43);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text('CUSTOMER QUOTATION',14,55);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(11);
+  pdf.text('Date: '+new Date().toLocaleDateString('en-IN'),14,66);pdf.text('Customer: '+name,14,77);
+  pdf.text('Mobile: '+mobile,14,85);pdf.text('Location: '+(city||'Not provided'),14,93);pdf.text('Solar system capacity: '+kw+' kW',14,101);
+  pdf.setDrawColor(180);pdf.line(14,109,196,109);pdf.setFont('helvetica','bold');
+  pdf.text('Quotation price',14,122);pdf.text(quoteMoney(price),190,122,{align:'right'});
+  pdf.setFont('helvetica','normal');pdf.text('Estimated Central subsidy',14,134);pdf.text(quoteMoney(s.central),190,134,{align:'right'});
+  pdf.text('Estimated Bihar state assistance',14,145);pdf.text(quoteMoney(s.state),190,145,{align:'right'});
+  pdf.setDrawColor(180);pdf.line(14,151,196,151);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
+  pdf.text('Total estimated subsidy',14,163);pdf.text(quoteMoney(s.total),190,163,{align:'right'});
+  pdf.setFontSize(13);pdf.text('Estimated cost after subsidy',14,178);pdf.text(quoteMoney(net),190,178,{align:'right'});
+  pdf.setFont('helvetica','normal');pdf.setFontSize(9);
+  const note='IMPORTANT: Subsidy shown is an estimate only for eligible Bihar residential CAPEX consumers. Actual eligibility, amount and release are subject to applicable government rules, application, installation, inspection, net-metering and approval. Subsidy is transferred to the customer bank account after approval; it is not an instant installer discount. Customer may need to pay the full quotation amount initially.';
+  pdf.text(pdf.splitTextToSize(note,180),14,194);pdf.text('Thank you for choosing SURYONIC ENERGY.',14,225);
+  pdf.text('Authorized Signature: ____________________',14,245);
+  lastQuoteBlob=pdf.output('blob');
+  const fileName='SURYONIC-Quotation-'+name.replace(/[^a-z0-9]/gi,'-')+'.pdf';
+  pdf.save(fileName);quoteEl('shareQuoteButton').disabled=false;quoteEl('shareQuoteButton').dataset.filename=fileName;
+  msg('quoteMessage','PDF generated. You can now share it on WhatsApp.','admin-ok');
+ }
+ async function shareQuotation(){
+  if(!lastQuoteBlob){msg('quoteMessage','Generate the PDF first.','admin-error');return;}
+  const name=quoteEl('quoteName').value.trim(),mobile=quoteEl('quoteMobile').value.trim().replace(/\D/g,'');
+  const file=new File([lastQuoteBlob],quoteEl('shareQuoteButton').dataset.filename||'SURYONIC-Quotation.pdf',{type:'application/pdf'});
+  const message='Namaste '+name+', please find your SURYONIC ENERGY solar quotation. Subsidy shown is estimated and subject to government approval.';
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   try{await navigator.share({files:[file],title:'SURYONIC ENERGY Quotation',text:message});msg('quoteMessage','Share menu opened. Select WhatsApp to send the PDF.','admin-ok');return;}
+   catch(e){if(e.name==='AbortError')return;}
+  }
+  let phone=mobile;if(phone.length===10)phone='91'+phone;
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+  msg('quoteMessage','WhatsApp opened. Attach the downloaded PDF manually.','admin-ok');
+ }
+ if(quoteEl('quoteCustomer')){
+  quoteEl('quoteCustomer').addEventListener('change',fillQuoteCustomer);
+  quoteEl('quoteKw').addEventListener('input',updateQuoteEstimate);
+  quoteEl('quotePrice').addEventListener('input',updateQuoteEstimate);
+  quoteEl('quoteType').addEventListener('change',updateQuoteEstimate);
+  quoteEl('generateQuoteButton').addEventListener('click',generateQuotation);
+  quoteEl('shareQuoteButton').addEventListener('click',shareQuotation);
+ }
 
  verifyAdmin();
 })();
