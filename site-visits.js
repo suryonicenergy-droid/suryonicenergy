@@ -1,0 +1,35 @@
+(function(){
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(window.SURYONIC_SUPABASE_URL,window.SURYONIC_SUPABASE_ANON_KEY);
+let customers=[],visits=[];
+const say=(id,text,kind='')=>{const e=$(id);if(e){e.textContent=text;e.className='site-message '+(kind==='error'?'site-error':kind==='ok'?'site-ok':'');}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-CA');
+function resetForm(){$('visitForm').reset();$('visitId').value='';$('visitDate').value=today();$('visitStatus').value='scheduled';$('saveButton').textContent='Save Site Visit';say('formMessage','');}
+async function loadCustomers(){
+ const {data,error}=await client.from('customer_enquiries').select('id,name,mobile,city,system_size_kw').order('created_at',{ascending:false}).limit(500);
+ if(error){say('formMessage','Could not load customers: '+error.message,'error');return;}
+ customers=data||[];$('customer').innerHTML='<option value="">Select customer</option>'+customers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name||'Customer')+' — '+esc(c.mobile||'')+' — '+esc(c.city||'')+'</option>').join('');
+}
+async function loadVisits(){
+ say('listMessage','Loading site visits…');
+ const {data,error}=await client.from('site_visits').select('*').order('visit_date',{ascending:false}).limit(500);
+ if(error){say('listMessage','Could not load site visits. Run site-visits-setup.sql in Supabase. '+error.message,'error');$('visitRows').innerHTML='<tr><td colspan="6">Site visit table is not ready.</td></tr>';return;}
+ visits=data||[];renderVisits();
+}
+function renderVisits(){
+ const q=$('searchVisits').value.trim().toLowerCase();
+ const filtered=visits.filter(v=>{const c=customers.find(x=>x.id===v.customer_enquiry_id)||{};return [c.name,c.mobile,c.city,v.site_address,v.visit_report].join(' ').toLowerCase().includes(q);});
+ $('totalVisits').textContent=visits.length;$('completedVisits').textContent=visits.filter(v=>v.visit_status==='completed').length;$('scheduledVisits').textContent=visits.filter(v=>v.visit_status==='scheduled').length;$('rescheduledVisits').textContent=visits.filter(v=>v.visit_status==='rescheduled').length;
+ $('visitRows').innerHTML=filtered.length?filtered.map(v=>{const c=customers.find(x=>x.id===v.customer_enquiry_id)||{};return '<tr><td>'+esc(v.visit_date)+'<br><strong>'+esc(v.visit_status)+'</strong></td><td><strong>'+esc(c.name||'Customer record unavailable')+'</strong><br>'+esc(c.mobile||'')+'<br>'+esc(c.city||'')+'</td><td>'+esc(v.roof_type||'—')+'<br>'+esc(v.roof_area_sqft||'—')+' sq ft<br>'+esc(v.roof_direction||'—')+'<br>Shade: '+esc(v.shadow_status||'—')+'</td><td>'+esc(v.estimated_capacity_kw||'—')+' kW</td><td>'+esc(v.visit_report||v.structure_notes||'—')+(v.map_location?'<br><a href="'+esc(v.map_location)+'" target="_blank" rel="noopener">Open map</a>':'')+(v.photo_urls?'<br><a href="'+esc(v.photo_urls.split(/\\r?\\n/)[0])+'" target="_blank" rel="noopener">Open photo link</a>':'')+'</td><td><button class="btn outline edit-visit" data-id="'+esc(v.id)+'" type="button">Edit</button> <button class="btn outline delete-visit" data-id="'+esc(v.id)+'" type="button">Delete</button></td></tr>';}).join(''):'<tr><td colspan="6">No site visit records found.</td></tr>';
+ $('visitRows').querySelectorAll('.edit-visit').forEach(b=>b.addEventListener('click',()=>editVisit(b.dataset.id)));
+ $('visitRows').querySelectorAll('.delete-visit').forEach(b=>b.addEventListener('click',()=>deleteVisit(b.dataset.id)));
+ say('listMessage',filtered.length+' record(s) shown.','ok');
+}
+function editVisit(id){const v=visits.find(x=>x.id===id);if(!v)return;const map={visitId:'id',customer:'customer_enquiry_id',visitDate:'visit_date',visitStatus:'visit_status',roofType:'roof_type',roofArea:'roof_area_sqft',roofDirection:'roof_direction',shadowStatus:'shadow_status',capacity:'estimated_capacity_kw',siteAddress:'site_address',mapLocation:'map_location',photoUrls:'photo_urls',structureNotes:'structure_notes',visitReport:'visit_report'};Object.entries(map).forEach(([field,key])=>$(field).value=v[key]??'');$('saveButton').textContent='Update Site Visit';window.scrollTo({top:0,behavior:'smooth'});}
+async function deleteVisit(id){if(!confirm('Delete this site visit record?'))return;const {error}=await client.from('site_visits').delete().eq('id',id);if(error){say('listMessage','Delete failed: '+error.message,'error');return;}say('listMessage','Site visit deleted.','ok');await loadVisits();}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;say('loginMessage','Signing in…');const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginButton').disabled=false;if(error){say('loginMessage',error.message,'error');return;}await checkAdmin();});
+async function checkAdmin(){const {data:{user}}=await client.auth.getUser();if(!user){$('loginPanel').hidden=false;$('appPanel').hidden=true;return;}const {data:isAdmin,error}=await client.rpc('is_suryonic_admin');if(error||!isAdmin){await client.auth.signOut();say('loginMessage','This account is not authorized as a SURYONIC ENERGY admin.','error');$('loginPanel').hidden=false;$('appPanel').hidden=true;return;}$('loginPanel').hidden=true;$('appPanel').hidden=false;await loadCustomers();await loadVisits();}
+$('visitForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('visitId').value;const payload={customer_enquiry_id:$('customer').value,visit_date:$('visitDate').value,visit_status:$('visitStatus').value,roof_type:$('roofType').value||null,roof_area_sqft:$('roofArea').value?Number($('roofArea').value):null,roof_direction:$('roofDirection').value||null,shadow_status:$('shadowStatus').value||null,estimated_capacity_kw:$('capacity').value?Number($('capacity').value):null,site_address:$('siteAddress').value.trim()||null,map_location:$('mapLocation').value.trim()||null,photo_urls:$('photoUrls').value.trim()||null,structure_notes:$('structureNotes').value.trim()||null,visit_report:$('visitReport').value.trim()||null};$('saveButton').disabled=true;const result=id?await client.from('site_visits').update(payload).eq('id',id):await client.from('site_visits').insert(payload);$('saveButton').disabled=false;if(result.error){say('formMessage','Save failed: '+result.error.message,'error');return;}say('formMessage',id?'Site visit updated successfully.':'Site visit saved successfully.','ok');resetForm();await loadVisits();});
+$('resetButton').addEventListener('click',resetForm);$('searchVisits').addEventListener('input',renderVisits);$('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();$('appPanel').hidden=true;$('loginPanel').hidden=false;});resetForm();checkAdmin();
+})();
