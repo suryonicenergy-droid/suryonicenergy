@@ -90,6 +90,16 @@
 </div>
 </div>
 
+<div class="report-box" id="followupReminderBox">
+<strong>Follow-up Reminders</strong>
+<p class="small">Overdue, today's and next 7 days' customer follow-ups appear here automatically.</p>
+<p id="followupSummary" class="small">Loading reminders…</p>
+<div class="admin-table-wrap"><table class="admin-table">
+<thead><tr><th>Due date</th><th>Customer</th><th>Contact</th><th>Installation progress</th><th>Private notes</th></tr></thead>
+<tbody id="followupRows"><tr><td colspan="5">Loading…</td></tr></tbody>
+</table></div>
+</div>
+
 <div class="stat-grid">
 <div class="stat"><b id="totalCount">0</b><span>Total Enquiries</span></div>
 <div class="stat"><b id="newCount">0</b><span>New</span></div>
@@ -100,15 +110,6 @@
 <div class="stat"><b id="revenueCount">₹0</b><span>Total Revenue</span></div>
 </div>
 
-<div class="report-box" id="followupReminderBox">
-<strong>Follow-up Reminders</strong>
-<p class="small">Overdue, today's and next 7 days' customer follow-ups appear here automatically.</p>
-<p id="followupSummary" class="small">Loading reminders…</p>
-<div class="admin-table-wrap"><table class="admin-table">
-<thead><tr><th>Due date</th><th>Customer</th><th>Contact</th><th>Installation progress</th><th>Private notes</th></tr></thead>
-<tbody id="followupRows"><tr><td colspan="5">Loading…</td></tr></tbody>
-</table></div>
-</div>
 
 <div class="report-box">
 <strong>Date-wise Enquiry Report</strong>
@@ -201,6 +202,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin.js"></script>
+<script src="admin.js?v=followup2"></script>
 </body>
 </html>
