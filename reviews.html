@@ -1,5 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Reviews | SURYONIC ENERGY</title>
+  <meta name="description" content="Read and submit customer reviews for SURYONIC ENERGY.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">☀ Clean Energy • SURYONIC ENERGY • Nabinagar, Bihar</div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="SURYONIC ENERGY logo">
+    </a>
+    <button class="hamb" type="button" aria-label="Open menu">☰</button>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn primary" href="contact.html">Get Free Quote</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap center">
+      <div class="eyebrow">CUSTOMER FEEDBACK</div>
+      <h1>Customer Reviews</h1>
+      <p class="lead">Share your experience with SURYONIC ENERGY.</p>
+
+      <div class="card" style="max-width:650px;margin:25px auto;text-align:left;">
+        <h2>Submit Your Review</h2>
+
+        <form onsubmit="submitReview(event)">
+          <label>Your Name</label>
+          <input class="field" name="name" type="text" placeholder="Enter your name" required>
+
+          <label>Your Location</label>
+          <input class="field" name="location" type="text" placeholder="Village / City" required>
+
+          <label>Your Rating</label>
+          <select class="field" name="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★ Very Good</option>
+            <option value="3">★★★ Good</option>
+            <option value="2">★★ Fair</option>
+            <option value="1">★ Poor</option>
+          </select>
+
+          <label>Your Review</label>
+          <textarea class="field" name="text" rows="5" placeholder="Write your experience..." required></textarea>
+
+          <label>Customer Photo (Optional)</label>
+          <input class="field" name="photo" type="file" accept="image/*">
+
+          <button class="btn primary" type="submit">Submit Review →</button>
+        </form>
+
+        <div id="reviewMsg" style="margin-top:15px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap center">
+      <div class="eyebrow">CUSTOMER EXPERIENCES</div>
+      <h2>What Our Customers Say</h2>
+      <p class="lead">Reviews appear here after admin approval.</p>
+      <div class="review-grid" id="approvedReviews">
+        <div class="notice">Loading customer reviews...</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="index.html">
+        <img src="assets/logo.png" alt="SURYONIC ENERGY" style="max-width:220px">
+      </a>
+      <p>Residential & Commercial Solar Installation<br>Nabinagar, Aurangabad, Bihar</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="index.html">Home</a> • <a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="tel:+918797711255">+91 8797711255</a></p>
+      <p><a href="https://wa.me/918797711255">WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="wrap small">© 2026 SURYONIC ENERGY. All Rights Reserved.</div>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
