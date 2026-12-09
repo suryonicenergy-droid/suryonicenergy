@@ -18,6 +18,7 @@
   ['installed','Installed'],
   ['cancelled','Cancelled']
  ];
+ const stages=['Enquiry','Site Visit Pending','Site Visit Done','Quotation Sent','Customer Approved','Installation Scheduled','Installation Done','Net Metering','Completed'];
 
  const msg=(id,text,cls='')=>{
   const el=$(id);
@@ -176,12 +177,18 @@
      </td>
      <td>${esc(r.message)}</td>
      <td>
-      <select class="field status-select" data-id="${esc(r.id)}">
-       ${statuses.map(([value,label])=>
-        `<option value="${value}" ${r.status===value?'selected':''}>${label}</option>`
-       ).join('')}
+      <label class="small">Enquiry status</label>
+      <select class="field status-select crm-field" data-id="${esc(r.id)}">
+       ${statuses.map(([value,label])=>`<option value="${value}" ${r.status===value?'selected':''}>${label}</option>`).join('')}
       </select>
-      <textarea class="field notes-field" data-id="${esc(r.id)}" rows="2" placeholder="Private admin notes">${esc(r.admin_notes||'')}</textarea>
+      <label class="small">Installation progress</label>
+      <select class="field stage-select crm-field" data-id="${esc(r.id)}">
+       ${stages.map(stage=>`<option value="${esc(stage)}" ${(r.installation_stage||'Enquiry')===stage?'selected':''}>${esc(stage)}</option>`).join('')}
+      </select>
+      <label class="small">Next follow-up</label>
+      <input class="field followup-field crm-field" type="date" data-id="${esc(r.id)}" value="${esc(r.follow_up_date||'')}">
+      <label class="small">Private notes / conversation log</label>
+      <textarea class="field notes-field crm-field" data-id="${esc(r.id)}" rows="3" placeholder="Call details, site visit, customer response…">${esc(r.admin_notes||'')}</textarea>
      </td>
      <td>
       <label class="small">Deal amount (₹)</label>
@@ -208,12 +215,14 @@
   const statusField=document.querySelector('.status-select[data-id="'+CSS.escape(id)+'"]');
   const notesField=document.querySelector('.notes-field[data-id="'+CSS.escape(id)+'"]');
   const amountField=document.querySelector('.amount-field[data-id="'+CSS.escape(id)+'"]');
-
-  if(!statusField||!notesField||!amountField)return;
-
+  const stageField=document.querySelector('.stage-select[data-id="'+CSS.escape(id)+'"]');
+  const followupField=document.querySelector('.followup-field[data-id="'+CSS.escape(id)+'"]');
+  if(!statusField||!notesField||!amountField||!stageField||!followupField)return;
   const status=statusField.value;
   const notes=notesField.value;
   const amount=Number(amountField.value);
+  const stage=stageField.value;
+  const followup=followupField.value||null;
 
   if(!Number.isFinite(amount)||amount<0){
    msg('dashboardMessage','Please enter a valid deal amount.','admin-error');
@@ -228,6 +237,8 @@
     status:status,
     admin_notes:notes,
     deal_amount:amount,
+    installation_stage:stage,
+    follow_up_date:followup,
     updated_at:new Date().toISOString()
    })
    .eq('id',id);
@@ -243,6 +254,8 @@
    item.status=status;
    item.admin_notes=notes;
    item.deal_amount=amount;
+   item.installation_stage=stage;
+   item.follow_up_date=followup;
   }
 
   updateCounts();
