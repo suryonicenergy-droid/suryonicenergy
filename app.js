@@ -1,170 +1,231 @@
 
-const menu=document.querySelector('.menu'),hamb=document.querySelector('.hamb');
+/* MOBILE MENU */
 
-if(hamb&&menu){
-  const closeMenu=()=>{
+const menu = document.querySelector('.menu');
+const hamb = document.querySelector('.hamb');
+
+if (hamb && menu) {
+  const closeMenu = () => {
     menu.classList.remove('open');
-    hamb.setAttribute('aria-expanded','false');
+    hamb.setAttribute('aria-expanded', 'false');
   };
 
-  hamb.setAttribute('aria-expanded','false');
+  hamb.setAttribute('aria-expanded', 'false');
 
-  hamb.onclick=()=>{
-    const open=menu.classList.toggle('open');
-    hamb.setAttribute('aria-expanded',String(open));
+  hamb.onclick = () => {
+    const open = menu.classList.toggle('open');
+    hamb.setAttribute('aria-expanded', String(open));
   };
 
-  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.querySelectorAll('.menu a').forEach(a => {
+    a.addEventListener('click', closeMenu);
+  });
 
-  document.addEventListener('click',e=>{
-    if(menu.classList.contains('open')&&!menu.contains(e.target)&&e.target!==hamb)closeMenu();
+  document.addEventListener('click', e => {
+    if (
+      menu.classList.contains('open') &&
+      !menu.contains(e.target) &&
+      e.target !== hamb
+    ) {
+      closeMenu();
+    }
   });
 }
 
+
 /* SUPABASE CUSTOMER REVIEWS */
 
-const reviewClient = window.supabase &&
+const reviewClient =
+  window.supabase &&
   window.SURYONIC_SUPABASE_URL &&
   window.SURYONIC_SUPABASE_ANON_KEY
-  ? window.supabase.createClient(
-      window.SURYONIC_SUPABASE_URL,
-      window.SURYONIC_SUPABASE_ANON_KEY
-    )
-  : null;
+    ? window.supabase.createClient(
+        window.SURYONIC_SUPABASE_URL,
+        window.SURYONIC_SUPABASE_ANON_KEY
+      )
+    : null;
 
-function escapeHTML(s){
-  return String(s ?? '').replace(/[&<>'"]/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    "'":'&#39;',
-    '"':'&quot;'
+
+function escapeHTML(s) {
+  return String(s ?? '').replace(/[&<>'"]/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;'
   }[c]));
 }
 
-function submitReview(e){
+
+async function submitReview(e) {
   e.preventDefault();
 
-  const form=e.target;
-  const f=new FormData(form);
-  const file=f.get('photo');
-  const msg=document.getElementById('reviewMsg');
+  const form = e.target;
+  const f = new FormData(form);
+  const file = f.get('photo');
+  const msg = document.getElementById('reviewMsg');
 
-  if(!reviewClient){
-    if(msg)msg.textContent='Review service unavailable. Please try again later.';
+  if (!reviewClient) {
+    if (msg) {
+      msg.textContent =
+        'Review service unavailable. Please try again later.';
+    }
     return;
   }
 
-  const name=String(f.get('name')||'').trim();
-  const location=String(f.get('location')||'').trim();
-  const rating=Number(f.get('rating'));
-  const reviewText=String(f.get('text')||'').trim();
+  const name = String(f.get('name') || '').trim();
+  const location = String(f.get('location') || '').trim();
+  const rating = Number(f.get('rating'));
+  const reviewText = String(f.get('text') || '').trim();
 
-  if(!name||!location||!reviewText||!Number.isInteger(rating)||rating<1||rating>5){
-    if(msg)msg.textContent='Please fill all required fields and select a valid rating.';
+  if (
+    !name ||
+    !location ||
+    !reviewText ||
+    !Number.isInteger(rating) ||
+    rating < 1 ||
+    rating > 5
+  ) {
+    if (msg) {
+      msg.textContent =
+        'Please fill all required fields and select a valid rating.';
+    }
     return;
   }
 
-  const save=async(photo)=>{
-    try{
-      if(msg)msg.textContent='Submitting your review...';
+  const save = async photo => {
+    try {
+      if (msg) {
+        msg.textContent = 'Submitting your review...';
+      }
 
-      const {data,error}=await reviewClient
+      const { error } = await reviewClient
         .from('customer_reviews')
         .insert({
-          name,
-          location,
-          rating,
-          review_text:reviewText,
-          photo:photo||null,
-          status:'pending'
-        })
-        .select();
+          name: name,
+          location: location,
+          rating: rating,
+          review_text: reviewText,
+          photo: photo || null,
+          status: 'pending'
+        });
 
-      if(error)throw error;
+      if (error) throw error;
 
-      if(msg){
-        msg.innerHTML='<div class="success">Thank you! Your review is submitted. It will appear after admin approval.</div>';
+      if (msg) {
+        msg.innerHTML =
+          '<div class="success">Thank you! Your review is submitted. It will appear after admin approval.</div>';
       }
 
       form.reset();
 
-    }catch(err){
-      console.error('Review submission failed:',err);
+    } catch (err) {
+      console.error('Review submission failed:', err);
 
-      const details=[
+      const details = [
         err.message,
         err.details,
         err.hint,
         err.code
       ].filter(Boolean).join(' | ');
 
-      if(msg){
-        msg.innerHTML='<div class="notice">Review submission error: '+escapeHTML(details||'Unknown error. Please try again.')+'</div>';
+      if (msg) {
+        msg.innerHTML =
+          '<div class="notice">Review submission error: ' +
+          escapeHTML(details || 'Unknown error. Please try again.') +
+          '</div>';
       }
     }
   };
 
-  if(file && file.size){
+  if (file && file.size) {
 
-    if(file.size>1024*1024){
-      if(msg)msg.textContent='Please upload a photo smaller than 1 MB.';
+    if (file.size > 1024 * 1024) {
+      if (msg) {
+        msg.textContent = 'Please upload a photo smaller than 1 MB.';
+      }
       return;
     }
 
-    if(!file.type.startsWith('image/')){
-      if(msg)msg.textContent='Please select a valid image.';
+    if (!file.type.startsWith('image/')) {
+      if (msg) {
+        msg.textContent = 'Please select a valid image.';
+      }
       return;
     }
 
-    const reader=new FileReader();
+    const reader = new FileReader();
 
-    reader.onload=()=>save(reader.result);
+    reader.onload = () => save(reader.result);
 
-    reader.onerror=()=>{
-      if(msg)msg.textContent='Photo could not be read.';
+    reader.onerror = () => {
+      if (msg) {
+        msg.textContent = 'Photo could not be read.';
+      }
     };
 
     reader.readAsDataURL(file);
 
-  }else{
+  } else {
     save(null);
   }
 }
 
-async function showApprovedReviews(){
 
-  const box=document.getElementById('approvedReviews');
+/* SHOW APPROVED REVIEWS */
 
-  if(!box)return;
+async function showApprovedReviews() {
+  const box = document.getElementById('approvedReviews');
 
-  if(!reviewClient){
-    box.innerHTML='<div class="notice">Reviews are temporarily unavailable.</div>';
+  if (!box) return;
+
+  if (!reviewClient) {
+    box.innerHTML =
+      '<div class="notice">Reviews are temporarily unavailable.</div>';
     return;
   }
 
-  try{
-    const {data,error}=await reviewClient
+  try {
+    const { data, error } = await reviewClient
       .from('customer_reviews')
       .select('*')
-      .eq('status','approved')
-      .order('created_at',{ascending:false});
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false });
 
-    if(error)throw error;
+    if (error) throw error;
 
-    box.innerHTML=data.length?data.map(r=>`
-      <div class="card review">
-        <div class="stars">${'★'.repeat(Math.min(5,Math.max(0,r.rating)))}${'☆'.repeat(5-Math.min(5,Math.max(0,r.rating)))}</div>
-        <b>${escapeHTML(r.name)}</b>
-        <div class="small">${escapeHTML(r.location)}</div>
-        ${r.photo?`<img class="review-photo" src="${escapeHTML(r.photo)}" alt="Customer photo" loading="lazy">`:''}
-        <p>${escapeHTML(r.review_text)}</p>
-      </div>
-    `).join(''):'<div class="notice">Customer reviews will appear here after approval.</div>';
+    const reviews = data || [];
 
-  }catch(err){
-    console.error('Loading reviews failed:',err);
-    box.innerHTML='<div class="notice">Reviews could not be loaded.</div>';
+    box.innerHTML = reviews.length
+      ? reviews.map(r => {
+          const stars = Math.min(5, Math.max(0, Number(r.rating) || 0));
+
+          return `
+            <div class="card review">
+              <div class="stars">
+                ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}
+              </div>
+              <b>${escapeHTML(r.name)}</b>
+              <div class="small">${escapeHTML(r.location)}</div>
+              ${
+                r.photo
+                  ? `<img class="review-photo"
+                      src="${escapeHTML(r.photo)}"
+                      alt="Customer photo"
+                      loading="lazy">`
+                  : ''
+              }
+              <p>${escapeHTML(r.review_text)}</p>
+            </div>
+          `;
+        }).join('')
+      : '<div class="notice">Customer reviews will appear here after approval.</div>';
+
+  } catch (err) {
+    console.error('Loading reviews failed:', err);
+
+    box.innerHTML =
+      '<div class="notice">Reviews could not be loaded.</div>';
   }
 }
 
@@ -173,155 +234,179 @@ showApprovedReviews();
 
 /* SOLAR CALCULATOR */
 
-function calcSolar(){
+function calcSolar() {
+  const units = Number(
+    document.getElementById('units')?.value || 0
+  );
 
-  const units=Number(document.getElementById('units')?.value||0);
+  const kw =
+    units <= 0 ? 0 :
+    units <= 150 ? 1 :
+    units <= 300 ? 2 :
+    units <= 450 ? 3 :
+    units <= 600 ? 4 : 5;
 
-  const kw=units<=0?0:
-    units<=150?1:
-    units<=300?2:
-    units<=450?3:
-    units<=600?4:5;
+  const el = document.getElementById('calcResult');
 
-  const el=document.getElementById('calcResult');
-
-  if(el){
-    el.innerHTML=kw
-      ?`Indicative system size: <strong>${kw} kW</strong><br><span class="small">Final sizing depends on site, roof, load and generation assessment.</span>`
-      :'Enter monthly units to calculate.';
+  if (el) {
+    el.innerHTML = kw
+      ? `Indicative system size: <strong>${kw} kW</strong><br>
+         <span class="small">
+         Final sizing depends on site, roof, load and generation assessment.
+         </span>`
+      : 'Enter monthly units to calculate.';
   }
 }
 
 
 /* WEBSITE ANIMATIONS AND FLOATING BUTTONS */
 
-(function(){
+(function () {
+  const reduced =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll('img').forEach((img,i)=>{
-    if(i>0&&!img.loading)img.loading='lazy';
+  document.querySelectorAll('img').forEach((img, i) => {
+    if (i > 0 && !img.loading) {
+      img.loading = 'lazy';
+    }
   });
 
-  const targets=document.querySelectorAll(
+  const targets = document.querySelectorAll(
     'main > section:not(.hero), .grid > .card, .grid4 > .card, .project-card, .price-card, .stat, .contact-box, .review, .brand-strip span'
   );
 
-  targets.forEach((el,i)=>{
+  targets.forEach((el, i) => {
     el.classList.add('reveal');
-    if(i%5===1)el.classList.add('from-left');
-    if(i%5===3)el.classList.add('from-right');
+
+    if (i % 5 === 1) el.classList.add('from-left');
+    if (i % 5 === 3) el.classList.add('from-right');
   });
 
-  const reveals=document.querySelectorAll('.reveal');
+  const reveals = document.querySelectorAll('.reveal');
 
-  if(reduced){
-    reveals.forEach(el=>el.classList.add('show'));
+  if (reduced) {
+    reveals.forEach(el => el.classList.add('show'));
 
-  }else if('IntersectionObserver' in window){
-
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
           entry.target.classList.add('show');
           io.unobserve(entry.target);
         }
       });
-    },{
-      threshold:.10,
-      rootMargin:'0px 0px -35px'
+    }, {
+      threshold: 0.10,
+      rootMargin: '0px 0px -35px'
     });
 
-    reveals.forEach(el=>io.observe(el));
+    reveals.forEach(el => io.observe(el));
 
-  }else{
-    reveals.forEach(el=>el.classList.add('show'));
+  } else {
+    reveals.forEach(el => el.classList.add('show'));
   }
 
-  document.querySelectorAll('.stat b').forEach(el=>{
 
-    const raw=el.textContent.trim();
-    const m=raw.match(/^(\d+)(.*)$/);
+  /* STAT COUNTERS */
 
-    if(!m)return;
+  document.querySelectorAll('.stat b').forEach(el => {
+    const raw = el.textContent.trim();
+    const m = raw.match(/^(\d+)(.*)$/);
 
-    const target=Number(m[1]);
-    const suffix=m[2]||'';
+    if (!m) return;
 
-    if(reduced||target===0)return;
+    const target = Number(m[1]);
+    const suffix = m[2] || '';
 
-    el.textContent='0'+suffix;
+    if (reduced || target === 0) return;
 
-    let started=false;
+    el.textContent = '0' + suffix;
 
-    const start=()=>{
-      if(started)return;
-      started=true;
+    let started = false;
 
-      const duration=1250;
-      const t0=performance.now();
+    const start = () => {
+      if (started) return;
+      started = true;
 
-      const tick=now=>{
-        const p=Math.min((now-t0)/duration,1);
-        const ease=1-Math.pow(1-p,3);
+      const duration = 1250;
+      const t0 = performance.now();
 
-        el.textContent=Math.round(target*ease)+suffix;
+      const tick = now => {
+        const p = Math.min((now - t0) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
 
-        if(p<1)requestAnimationFrame(tick);
+        el.textContent =
+          Math.round(target * ease) + suffix;
+
+        if (p < 1) requestAnimationFrame(tick);
       };
 
       requestAnimationFrame(tick);
     };
 
-    if('IntersectionObserver' in window){
-
-      const o=new IntersectionObserver(es=>{
-        if(es.some(x=>x.isIntersecting)){
+    if ('IntersectionObserver' in window) {
+      const o = new IntersectionObserver(es => {
+        if (es.some(x => x.isIntersecting)) {
           start();
           o.disconnect();
         }
-      },{threshold:.45});
+      }, { threshold: 0.45 });
 
       o.observe(el);
 
-    }else{
+    } else {
       start();
     }
   });
 
-  let ticking=false;
 
-  const onScroll=()=>{
-    if(ticking)return;
+  /* NAVIGATION SCROLL */
 
-    ticking=true;
+  let ticking = false;
 
-    requestAnimationFrame(()=>{
-      document.documentElement.classList.toggle('nav-scrolled',scrollY>18);
-      ticking=false;
+  const onScroll = () => {
+    if (ticking) return;
+
+    ticking = true;
+
+    requestAnimationFrame(() => {
+      document.documentElement.classList.toggle(
+        'nav-scrolled',
+        window.scrollY > 18
+      );
+
+      ticking = false;
     });
   };
 
-  addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if(!location.pathname.endsWith('admin.html')&&!document.querySelector('.float')){
 
-    const call=document.createElement('a');
-    call.className='float callfloat';
-    call.href='tel:+918797711255';
-    call.setAttribute('aria-label','Call Suryonic Energy');
-    call.textContent='☎';
+  /* CALL AND WHATSAPP BUTTONS */
 
-    const wa=document.createElement('a');
-    wa.className='float';
-    wa.href='https://wa.me/918797711255';
-    wa.target='_blank';
-    wa.rel='noopener';
-    wa.setAttribute('aria-label','WhatsApp Suryonic Energy');
-    wa.textContent='✆';
+  if (
+    !location.pathname.endsWith('admin.html') &&
+    !document.querySelector('.float')
+  ) {
+    const call = document.createElement('a');
 
-    document.body.append(call,wa);
+    call.className = 'float callfloat';
+    call.href = 'tel:+918797711255';
+    call.setAttribute('aria-label', 'Call Suryonic Energy');
+    call.textContent = '☎';
+
+    const wa = document.createElement('a');
+
+    wa.className = 'float';
+    wa.href = 'https://wa.me/918797711255';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.setAttribute('aria-label', 'WhatsApp Suryonic Energy');
+    wa.textContent = '✆';
+
+    document.body.append(call, wa);
   }
 
 })();
@@ -329,82 +414,90 @@ function calcSolar(){
 
 /* SUPABASE CUSTOMER ENQUIRY SUBMISSION */
 
-(function(){
+(function () {
+  const form = document.getElementById('suryonicEnquiryForm');
 
-  const form=document.getElementById('suryonicEnquiryForm');
+  if (!form) return;
 
-  if(!form)return;
+  const message = document.getElementById('msg');
+  const button = document.getElementById('enquirySubmit');
 
-  const message=document.getElementById('msg');
-  const button=document.getElementById('enquirySubmit');
-
-  form.addEventListener('submit',async e=>{
-
+  form.addEventListener('submit', async e => {
     e.preventDefault();
 
-    if(
-      !window.supabase||
-      !window.SURYONIC_SUPABASE_URL||
+    if (
+      !window.supabase ||
+      !window.SURYONIC_SUPABASE_URL ||
       !window.SURYONIC_SUPABASE_ANON_KEY
-    ){
-      message.textContent='Enquiry service unavailable. Please call or WhatsApp +91 8797711255.';
+    ) {
+      if (message) {
+        message.textContent =
+          'Enquiry service unavailable. Please call or WhatsApp +91 8797711255.';
+      }
       return;
     }
 
-    const f=new FormData(form);
-    const mobile=String(f.get('mobile')||'').trim();
+    const f = new FormData(form);
+    const mobile = String(f.get('mobile') || '').trim();
 
-    if(!/^[0-9+() -]{10,16}$/.test(mobile)){
-      message.textContent='Please enter a valid mobile number.';
+    if (!/^[0-9+() -]{10,16}$/.test(mobile)) {
+      if (message) {
+        message.textContent = 'Please enter a valid mobile number.';
+      }
       return;
     }
 
-    const size=String(f.get('system_size_kw')||'').trim();
+    const size = String(f.get('system_size_kw') || '').trim();
 
-    const payload={
-      name:String(f.get('name')||'').trim(),
-      mobile,
-      email:String(f.get('email')||'').trim()||null,
-      city:String(f.get('city')||'').trim()||null,
-      service:String(f.get('service')||'').trim()||null,
-      system_size_kw:size?Number(size):null,
-      message:String(f.get('message')||'').trim(),
-      status:'new'
+    const payload = {
+      name: String(f.get('name') || '').trim(),
+      mobile: mobile,
+      email: String(f.get('email') || '').trim() || null,
+      city: String(f.get('city') || '').trim() || null,
+      service: String(f.get('service') || '').trim() || null,
+      system_size_kw: size ? Number(size) : null,
+      message: String(f.get('message') || '').trim(),
+      status: 'new'
     };
 
-    button.disabled=true;
-    button.textContent='Submitting…';
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+    }
 
-    try{
-
-      const client=window.supabase.createClient(
+    try {
+      const client = window.supabase.createClient(
         window.SURYONIC_SUPABASE_URL,
         window.SURYONIC_SUPABASE_ANON_KEY
       );
 
-      const {error}=await client
+      const { error } = await client
         .from('customer_enquiries')
         .insert(payload);
 
-      if(error)throw error;
+      if (error) throw error;
 
-      message.innerHTML='<div class="success">Thank you! Your enquiry has been received. Our team will contact you soon.</div>';
+      if (message) {
+        message.innerHTML =
+          '<div class="success">Thank you! Your enquiry has been received. Our team will contact you soon.</div>';
+      }
 
       form.reset();
 
-    }catch(err){
+    } catch (err) {
+      console.error('Enquiry submission failed:', err);
 
-      console.error('Enquiry submission failed',err);
+      if (message) {
+        message.innerHTML =
+          '<div class="notice">We could not submit your enquiry. Please call or WhatsApp <a href="https://wa.me/918797711255">+91 8797711255</a>.</div>';
+      }
 
-      message.innerHTML='<div class="notice">We could not submit your enquiry. Please call or WhatsApp <a href="https://wa.me/918797711255">+91 8797711255</a>.</div>';
-
-    }finally{
-
-      button.disabled=false;
-      button.textContent='Submit Enquiry →';
-
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Submit Enquiry →';
+      }
     }
-
   });
 
 })();
