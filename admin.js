@@ -1,11 +1,17 @@
 
 (function(){
  const $=id=>document.getElementById(id);
- const client=window.supabase.createClient(window.SURYONIC_SUPABASE_URL,window.SURYONIC_SUPABASE_ANON_KEY);
+ const client=window.supabase.createClient(
+  window.SURYONIC_SUPABASE_URL,
+  window.SURYONIC_SUPABASE_ANON_KEY
+ );
+
  let rows=[];
+ let reviews=[];
 
  const msg=(id,text,cls='')=>{
   const el=$(id);
+  if(!el)return;
   el.textContent=text;
   el.className=cls;
  };
@@ -23,7 +29,8 @@
 
  function esc(v){
   return String(v??'').replace(/[&<>"']/g,c=>({
-   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+   '&':'&amp;','<':'&lt;','>':'&gt;',
+   '"':'&quot;',"'":'&#39;'
   }[c]));
  }
 
@@ -46,6 +53,7 @@
 
   showDashboard(user);
   await loadEnquiries();
+  await loadReviews();
  }
 
  async function loadEnquiries(){
@@ -91,20 +99,16 @@
       <strong>${esc(r.name)}</strong><br>
       <small>${esc(new Date(r.created_at).toLocaleString())}</small>
      </td>
-
      <td>
       <a href="tel:${esc(r.mobile)}">${esc(r.mobile)}</a>
       ${r.email?'<br><a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>':''}
       <br>${esc(r.city||'')}
      </td>
-
      <td>
       ${esc(r.service||'Not specified')}<br>
       ${r.system_size_kw?esc(r.system_size_kw)+' kW':''}
      </td>
-
      <td>${esc(r.message)}</td>
-
      <td>
       <select class="field status-select" data-id="${esc(r.id)}">
        <option value="new" ${r.status==='new'?'selected':''}>New</option>
@@ -112,10 +116,8 @@
        <option value="installed" ${r.status==='installed'?'selected':''}>Installed</option>
        <option value="cancelled" ${r.status==='cancelled'?'selected':''}>Cancelled</option>
       </select>
-
       <textarea class="field notes-field" data-id="${esc(r.id)}" rows="2" placeholder="Private admin notes">${esc(r.admin_notes||'')}</textarea>
      </td>
-
      <td>
       <button class="btn save-row" data-id="${esc(r.id)}" type="button">Save</button>
       <button class="btn delete-row" data-id="${esc(r.id)}" type="button">Delete</button>
@@ -148,7 +150,6 @@
   }
 
   const item=rows.find(x=>x.id===id);
-
   if(item){
    item.status=status;
    item.admin_notes=notes;
@@ -160,7 +161,6 @@
 
  async function deleteRow(id){
   const item=rows.find(x=>x.id===id);
-
   if(!item)return;
 
   if(!confirm('Are you sure you want to permanently delete this enquiry?'))return;
@@ -186,8 +186,86 @@
   rows=rows.filter(x=>x.id!==id);
   renderRows();
   updateCounts();
-
   msg('dashboardMessage','Enquiry deleted successfully.','admin-ok');
+ }
+
+ // CUSTOMER REVIEWS
+
+ async function loadReviews(){
+  msg('reviewMessage','Loading customer reviews…');
+
+  const {data,error}=await client
+   .from('customer_reviews')
+   .select('*')
+   .order('created_at',{ascending:false})
+   .limit(200);
+
+  if(error){
+   $('reviewRows').innerHTML='<tr><td colspan="5">Could not load reviews.</td></tr>';
+   msg('reviewMessage','Review error: '+error.message,'admin-error');
+   return;
+  }
+
+  reviews=data||[];
+  renderReviews();
+
+  const pending=reviews.filter(r=>r.status==='pending').length;
+  msg('reviewMessage',reviews.length+' review(s) loaded. Pending: '+pending,'admin-ok');
+ }
+
+ function renderReviews(){
+  $('reviewRows').innerHTML=reviews.length
+   ?reviews.map(r=>`
+    <tr>
+     <td>
+      <strong>${esc(r.name)}</strong><br>
+      <small>${esc(r.location)}</small><br>
+      <small>${esc(new Date(r.created_at).toLocaleString())}</small>
+     </td>
+     <td>${'★'.repeat(Number(r.rating)||0)}${'☆'.repeat(5-(Number(r.rating)||0))}</td>
+     <td>${esc(r.review_text)}</td>
+     <td>
+      ${r.photo
+       ?`<a href="${esc(r.photo)}" target="_blank" rel="noopener">View photo</a>`
+       :'No photo'}
+     </td>
+     <td>
+      ${r.status==='approved'
+       ?'<span class="admin-ok">Approved</span>'
+       :`<button class="btn approve-review" data-id="${esc(r.id)}" type="button">Approve</button>`}
+     </td>
+    </tr>
+   `).join('')
+   :'<tr><td colspan="5">No customer reviews yet.</td></tr>';
+
+  document.querySelectorAll('.approve-review').forEach(b=>
+   b.addEventListener('click',()=>approveReview(b.dataset.id))
+  );
+ }
+
+ async function approveReview(id){
+  if(!confirm('Approve this customer review and show it publicly?'))return;
+
+  msg('reviewMessage','Approving review…');
+
+  const {data,error}=await client
+   .from('customer_reviews')
+   .update({status:'approved'})
+   .eq('id',id)
+   .select('id');
+
+  if(error){
+   msg('reviewMessage','Could not approve: '+error.message,'admin-error');
+   return;
+  }
+
+  if(!data||data.length===0){
+   msg('reviewMessage','Approval was not confirmed by the database.','admin-error');
+   return;
+  }
+
+  msg('reviewMessage','Review approved successfully.','admin-ok');
+  await loadReviews();
  }
 
  $('adminLoginForm').addEventListener('submit',async e=>{
@@ -215,7 +293,11 @@
   showLogin();
  });
 
- $('refreshButton').addEventListener('click',loadEnquiries);
+ $('refreshButton').addEventListener('click',async()=>{
+  await loadEnquiries();
+  await loadReviews();
+ });
+
  $('searchEnquiries').addEventListener('input',renderRows);
 
  verifyAdmin();
