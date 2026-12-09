@@ -29,8 +29,8 @@ ON public.customer_portal_tracking
 FOR SELECT TO authenticated
 USING (lower(customer_email) = lower(coalesce(auth.jwt()->>'email','')));
 
+REVOKE ALL ON public.customer_portal_tracking FROM anon, authenticated;
 GRANT SELECT ON public.customer_portal_tracking TO authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.customer_portal_tracking FROM anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.sync_customer_portal_tracking()
 RETURNS trigger
