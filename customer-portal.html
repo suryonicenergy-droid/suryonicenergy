@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Login & Installation Tracking | SURYONIC ENERGY</title>
+<meta name="description" content="Secure customer login to check SURYONIC ENERGY solar installation progress and payment status.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.png">
+<style>
+.portal-wrap{max-width:850px;margin:auto}.portal-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:18px 0}.portal-form{max-width:480px}.portal-form label{display:block;margin:12px 0 5px}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.portal-stat{background:#f2f7f4;border-radius:12px;padding:14px}.portal-stat span{display:block;font-size:13px;color:#52645a}.portal-stat strong{display:block;margin-top:5px;font-size:17px;overflow-wrap:anywhere}.portal-status{padding:12px;border-radius:10px;background:#f2f7f4;margin:12px 0}.portal-error{color:#a52222}.portal-ok{color:#137a45}.portal-hidden{display:none!important}.portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">SURYONIC ENERGY • Customer Support & Installation Updates</div></div>
+<header><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="SURYONIC ENERGY Home"><img src="assets/logo.png" alt="SURYONIC ENERGY logo"></a>
+<button class="hamb" type="button" aria-label="Open menu">☰</button>
+<nav class="menu"><a href="index.html">Home</a><a href="services.html">Services</a><a href="calculator.html">Calculator</a><a href="contact.html">Contact</a><a href="customer-portal.html" aria-current="page">Customer Login</a></nav>
+<a class="btn primary" href="contact.html">Get Free Quote</a>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap"><span class="pill">CUSTOMER PORTAL</span><h1>Customer Login & Installation Tracking</h1><p class="lead">Login with the same email address you shared with SURYONIC ENERGY to view your solar project updates.</p></div></section>
+<section class="section"><div class="wrap portal-wrap">
+<div class="portal-card" id="authCard">
+<h2 id="authHeading">Customer Login</h2>
+<p class="small">New customer? Create an account using the email address registered with your enquiry. Email verification may be required before first login.</p>
+<form id="portalLoginForm" class="portal-form">
+<label for="portalEmail">Registered email</label><input class="field" id="portalEmail" type="email" autocomplete="email" required>
+<label for="portalPassword">Password</label><input class="field" id="portalPassword" type="password" minlength="8" autocomplete="current-password" required>
+<div class="portal-actions"><button class="btn" type="submit" id="portalLoginButton">Sign In</button><button class="btn outline" type="button" id="portalSignupButton">Create Account</button></div>
+</form>
+<div class="portal-actions"><button class="btn outline" type="button" id="portalResetButton">Forgot Password?</button></div>
+<p id="portalMessage" class="small" role="status" aria-live="polite"></p>
+</div>
+<div class="portal-card portal-hidden" id="trackingCard">
+<div class="admin-toolbar"><div><h2>My Solar Project</h2><p class="small" id="portalSignedIn"></p></div><button class="btn outline" id="portalLogoutButton" type="button">Sign Out</button></div>
+<p id="trackingMessage" class="portal-status small">Loading your project details…</p>
+<div id="trackingRecords"></div>
+</div>
+<div class="portal-card"><h3>Need help?</h3><p class="small">If your project is not appearing, please contact our support team. Your customer record must contain the same email address used for this login.</p><p><strong>Phone:</strong> +91 8797711255<br><strong>Email:</strong> suryonicenergy@gmail.com</p></div>
+</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="customer-portal.js?v=1"></script>
+<script>
+(()=>{const b=document.querySelector(".hamb"),n=document.querySelector(".nav");if(b&&n)b.addEventListener("click",()=>n.classList.toggle("open"));})();
+</script>
+</body></html>
