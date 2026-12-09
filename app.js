@@ -235,27 +235,46 @@ showApprovedReviews();
 /* SOLAR CALCULATOR */
 
 function calcSolar() {
-  const units = Number(
-    document.getElementById('units')?.value || 0
-  );
-
-  const kw =
-    units <= 0 ? 0 :
-    units <= 150 ? 1 :
-    units <= 300 ? 2 :
-    units <= 450 ? 3 :
-    units <= 600 ? 4 : 5;
-
+  const input = document.getElementById('units');
+  const units = Number(input?.value || 0);
   const el = document.getElementById('calcResult');
+  if (!el) return;
 
-  if (el) {
-    el.innerHTML = kw
-      ? `Indicative system size: <strong>${kw} kW</strong><br>
-         <span class="small">
-         Final sizing depends on site, roof, load and generation assessment.
-         </span>`
-      : 'Enter monthly units to calculate.';
+  if (!Number.isFinite(units) || units <= 0) {
+    el.textContent = 'Please enter your monthly electricity units.';
+    input?.focus();
+    return;
   }
+
+  if (units > 750) {
+    el.innerHTML = '<strong>Custom system assessment recommended</strong><br><span class="small">Your monthly usage is above the calculator range. Contact our team for a site and load assessment.</span>';
+    const msg = 'Namaste SURYONIC ENERGY, my monthly electricity consumption is ' + Math.round(units) + ' units. Please suggest a suitable solar system and quotation.';
+    el.insertAdjacentHTML('beforeend', '<p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918797711255?text=' + encodeURIComponent(msg) + '">Request Custom Quote on WhatsApp</a></p>');
+    return;
+  }
+
+  const kw = Math.max(1, Math.ceil(units / 150));
+  const packages = {
+    1: { price: 80000, area: '10–15 sq. m' },
+    2: { price: 150000, area: '15–25 sq. m' },
+    3: { price: 215000, area: '20–35 sq. m' },
+    4: { price: 260000, area: '25–45 sq. m' },
+    5: { price: 300000, area: '30–55 sq. m' }
+  };
+  const pack = packages[kw];
+  const money = n => '₹' + n.toLocaleString('en-IN');
+  const message = 'Namaste SURYONIC ENERGY, my monthly electricity consumption is ' + Math.round(units) + ' units. The website suggested ' + kw + ' kW. Please arrange a site assessment and final quotation.';
+  el.innerHTML =
+    '<div class="card" style="margin-top:14px;text-align:left">' +
+    '<div class="eyebrow" style="color:#1f8a5b">YOUR INDICATIVE SOLAR PLAN</div>' +
+    '<div class="calc-result">' + kw + ' kW recommended</div>' +
+    '<p><strong>Monthly usage:</strong> ' + Math.round(units) + ' units</p>' +
+    '<p><strong>Website package price:</strong> ' + money(pack.price) + '</p>' +
+    '<p><strong>Indicative roof space:</strong> ' + pack.area + '</p>' +
+    '<p class="small">Price is an indicative package price, not a final offer. System sizing, components, roof area, generation and final price must be confirmed after site assessment. Subsidy is not deducted from this price.</p>' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/918797711255?text=' + encodeURIComponent(message) + '">Get Site Assessment on WhatsApp →</a> ' +
+    '<a class="btn outline" href="contact.html">Submit Enquiry</a>' +
+    '</div>';
 }
 
 
