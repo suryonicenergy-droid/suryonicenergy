@@ -30,6 +30,13 @@
 .wa-btn{display:inline-block;background:#16834a;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;margin-top:7px}
 .amount-field{width:120px}
 .report-box{background:#f4f8f6;padding:14px;border-radius:12px;margin:16px 0}
+.quote-box{border:1px solid var(--line);border-radius:16px;padding:18px;margin:24px 0;background:#fbfdfc}
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.quote-grid label{display:block;font-size:13px;margin-bottom:5px}
+.quote-result{background:#eef7f0;border-radius:12px;padding:14px;margin:14px 0}
+.quote-result strong{font-size:20px}
+.quote-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quote-note{font-size:12px;color:#59665f;line-height:1.5}
 </style>
 </head>
 <body>
@@ -101,6 +108,25 @@
 
 <p id="dashboardMessage" class="small" role="status" aria-live="polite"></p>
 
+<section class="quote-box" id="quotationSection">
+<h2>Create Customer Quotation</h2>
+<p class="small">Select an enquiry. Customer details and system size will fill automatically. Enter your selling price manually.</p>
+<div class="quote-grid">
+<div><label for="quoteCustomer">Customer enquiry</label><select class="field" id="quoteCustomer"><option value="">Select customer</option></select></div>
+<div><label for="quoteName">Customer name</label><input class="field" id="quoteName" readonly></div>
+<div><label for="quoteMobile">Mobile number</label><input class="field" id="quoteMobile" readonly></div>
+<div><label for="quoteCity">City / Village</label><input class="field" id="quoteCity" readonly></div>
+<div><label for="quoteKw">Solar system size (kW)</label><input class="field" id="quoteKw" type="number" min="1" max="20" step="1" value="1"></div>
+<div><label for="quotePrice">Quotation price (₹)</label><input class="field" id="quotePrice" type="number" min="1" step="1" placeholder="Enter total price"></div>
+<div><label for="quoteType">Customer / installation type</label><select class="field" id="quoteType"><option value="residential">Eligible residential (CAPEX)</option><option value="other">Commercial / RESCO / other</option></select></div>
+</div>
+<div class="quote-result"><div>Estimated government subsidy</div><strong id="quoteSubsidy">₹0</strong>
+<p id="quoteBreakdown" class="small">Select system size and eligibility type.</p>
+<div>Estimated customer cost after subsidy (subject to approval)</div><strong id="quoteNet">₹0</strong></div>
+<p class="quote-note">Important: Subsidy is an estimate for eligible Bihar residential CAPEX consumers only. It is paid to the customer's bank account after government approval and required verification; it is not an instant discount or guaranteed payment. Customer may need to pay the full installation price initially.</p>
+<div class="quote-actions"><button class="btn" id="generateQuoteButton" type="button">Generate PDF Quotation</button>
+<button class="btn outline" id="shareQuoteButton" type="button" disabled>Share PDF on WhatsApp</button></div>
+<p id="quoteMessage" class="small" role="status" aria-live="polite"></p></section>
 <div class="admin-toolbar">
 <input class="field" id="searchEnquiries" type="search" placeholder="Search name, mobile or village">
 <span class="small">Newest enquiries appear first.</span>
@@ -153,6 +179,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
