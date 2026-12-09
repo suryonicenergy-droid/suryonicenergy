@@ -113,3 +113,54 @@ body[class^="admin-page-"] .admin-table th{background:#eaf0f8;color:#294866}
 body[class^="admin-page-"] .admin-nav a[aria-current=page]{background:#173f68!important}
 body[class^="admin-page-"] .admin-nav a:hover{background:#eaf1fb!important;color:#2459a6!important}
 body[class^="admin-page-"] .admin-actions .btn:not(.outline),body[class^="admin-page-"] #loginButton{background:#087a55}
+
+
+/* v4: stronger, clearly visible colour system across admin pages */
+body[class^="admin-page-"]{background:#f3f5fa;color:#182b45}
+body[class^="admin-page-"] .page-head{background:linear-gradient(120deg,#102f52 0%,#174d70 58%,#3d3975 100%);border:0}
+body[class^="admin-page-"] .page-head h1{color:#fff}
+body[class^="admin-page-"] .page-head .lead{color:#e1eaf5}
+body[class^="admin-page-"] .page-head .pill{background:#e6f0ff;color:#164b83}
+body[class^="admin-page-"] .admin-panel,
+body[class^="admin-page-"] .panel,
+body[class^="admin-page-"] .receipt-panel{background:#fff;border-color:#dce3ef;box-shadow:0 12px 30px rgba(21,43,75,.09)}
+body[class^="admin-page-"] .stat-grid .stat,
+body[class^="admin-page-"] .site-stats>div,
+body[class^="admin-page-"] .receipt-stat{position:relative;overflow:hidden;border-width:1px 1px 1px 5px!important;border-radius:14px!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+1),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+1),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+1){background:#eaf2ff!important;border-color:#cbdcf7!important;border-left-color:#2864b4!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+1) b{color:#20569e!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+2),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+2),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+2){background:#f2ebff!important;border-color:#e0d2fa!important;border-left-color:#8052c5!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+2) b{color:#7040b1!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+3),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+3),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+3){background:#fff1e4!important;border-color:#f6ddc6!important;border-left-color:#d47a25!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+3) b{color:#a95b12!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+4),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+4),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+4){background:#e7f7f4!important;border-color:#cdebe4!important;border-left-color:#168477!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+4) b{color:#116e64!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+5),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+5),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+5){background:#fff0f1!important;border-color:#f4d7dc!important;border-left-color:#c4475d!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+5) b{color:#a93249!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+6),
+body[class^="admin-page-"] .site-stats>div:nth-child(6n+6),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+6){background:#edf0f5!important;border-color:#dce2eb!important;border-left-color:#65748a!important}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+6) b{color:#4d5d73!important}
+body[class^="admin-page-"] .report-box{background:#fff;border-color:#dce3ef;border-left:4px solid #2864b4}
+body[class^="admin-page-"] .report-box:nth-of-type(2n){border-left-color:#8052c5}
+body[class^="admin-page-"] .quote-box{background:#fff;border-color:#dce3ef}
+body[class^="admin-page-"] .quote-result{background:linear-gradient(120deg,#eaf2ff,#f2ebff);border:1px solid #d8e2f5}
+body[class^="admin-page-"] .admin-table th{background:#eaf0f8!important;color:#24476b!important}
+body[class^="admin-page-"] .admin-table tbody tr:nth-child(even){background:#f7f9fc}
+body[class^="admin-page-"] .admin-nav a{background:#edf2fa!important;color:#24476b!important;border:1px solid #dce5f2}
+body[class^="admin-page-"] .admin-nav a[aria-current=page]{background:#174d70!important;color:#fff!important;border-color:#174d70}
+body[class^="admin-page-"] .admin-nav a:hover{background:#e7edff!important;color:#51408d!important}
+body[class^="admin-page-"] .admin-actions .btn:not(.outline),
+body[class^="admin-page-"] #loginButton{background:#176b55!important;color:#fff!important}
+body[class^="admin-page-"] .admin-actions .btn.outline{background:#edf2fa!important;color:#24476b!important;border-color:#cbd8e8!important}
+body[class^="admin-page-"] input:focus,body[class^="admin-page-"] select:focus,body[class^="admin-page-"] textarea:focus{outline:3px solid rgba(40,100,180,.16);border-color:#2864b4}
