@@ -466,15 +466,21 @@
  async function shareQuotation(){
   if(!lastQuoteBlob){msg('quoteMessage','Generate the PDF first.','admin-error');return;}
   const name=quoteEl('quoteName').value.trim(),mobile=quoteEl('quoteMobile').value.trim().replace(/\D/g,'');
+  const city=quoteEl('quoteCity').value.trim()||'Not provided';
+  const kw=Number(quoteEl('quoteKw').value)||0;
+  const price=Number(quoteEl('quotePrice').value)||0;
+  const eligible=quoteEl('quoteType').value==='residential';
+  const subsidy=eligible?subsidyForKw(kw):{central:0,state:0,total:0};
+  const net=Math.max(0,price-subsidy.total);
   const file=new File([lastQuoteBlob],quoteEl('shareQuoteButton').dataset.filename||'SURYONIC-Quotation.pdf',{type:'application/pdf'});
-  const message='Namaste '+name+', please find your SURYONIC ENERGY solar quotation. Subsidy shown is estimated and subject to government approval.';
+  const message='Namaste '+name+' ji! 🙏\n\nAapke solar system ke liye SURYONIC ENERGY ki quotation details:\n📍 Location: '+city+'\n☀️ System: '+kw+' kW\n💰 Quotation Price: '+quoteMoney(price)+'\n🏛️ Estimated Subsidy: '+quoteMoney(subsidy.total)+'\n✅ Estimated Cost after Subsidy: '+quoteMoney(net)+'\n\nDetailed quotation PDF is attached.\n\nNote: Subsidy sirf eligible residential consumers ke liye estimate hai. Final amount aur release government approval/rules par depend karega; subsidy customer ke bank account mein milti hai, instant discount nahi hai.\n\nThank you,\nSURYONIC ENERGY\n📞 +91 8797711255';
   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-   try{await navigator.share({files:[file],title:'SURYONIC ENERGY Quotation',text:message});msg('quoteMessage','Share menu opened. Select WhatsApp to send the PDF.','admin-ok');return;}
+   try{await navigator.share({files:[file],title:'SURYONIC ENERGY Quotation',text:message});msg('quoteMessage','Share menu opened. Select WhatsApp; the quotation PDF and ready message will be shared together.','admin-ok');return;}
    catch(e){if(e.name==='AbortError')return;}
   }
   let phone=mobile;if(phone.length===10)phone='91'+phone;
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
-  msg('quoteMessage','WhatsApp opened. Attach the downloaded PDF manually.','admin-ok');
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message.replace('Detailed quotation PDF is attached.','Please attach the downloaded quotation PDF to this message before sending.')),'_blank');
+  msg('quoteMessage','WhatsApp message prepared. Attach the downloaded PDF manually, then send.','admin-ok');
  }
  if(quoteEl('quoteCustomer')){
   quoteEl('quoteCustomer').addEventListener('change',fillQuoteCustomer);
