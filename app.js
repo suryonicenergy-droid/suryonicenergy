@@ -26,3 +26,24 @@ function calcSolar(){const units=Number(document.getElementById('units')?.value|
  let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{document.documentElement.classList.toggle('nav-scrolled',scrollY>18);ticking=false})};addEventListener('scroll',onScroll,{passive:true});onScroll();
  if(!location.pathname.endsWith('admin.html')&&!document.querySelector('.float')){const call=document.createElement('a');call.className='float callfloat';call.href='tel:+918797711255';call.setAttribute('aria-label','Call Suryonic Energy');call.textContent='☎';const wa=document.createElement('a');wa.className='float';wa.href='https://wa.me/918797711255';wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','WhatsApp Suryonic Energy');wa.textContent='✆';document.body.append(call,wa)}
 })();
+
+/* Supabase-backed customer enquiry submission */
+(function(){
+ const form=document.getElementById('suryonicEnquiryForm');if(!form)return;
+ const message=document.getElementById('msg'),button=document.getElementById('enquirySubmit');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!window.supabase||!window.SURYONIC_SUPABASE_URL||!window.SURYONIC_SUPABASE_ANON_KEY){message.textContent='Enquiry service unavailable. Please call or WhatsApp +91 8797711255.';return;}
+  const f=new FormData(form),mobile=String(f.get('mobile')||'').trim();
+  if(!/^[0-9+() -]{10,16}$/.test(mobile)){message.textContent='Please enter a valid mobile number.';return;}
+  const size=String(f.get('system_size_kw')||'').trim();
+  const payload={name:String(f.get('name')||'').trim(),mobile,email:String(f.get('email')||'').trim()||null,city:String(f.get('city')||'').trim()||null,service:String(f.get('service')||'').trim()||null,system_size_kw:size?Number(size):null,message:String(f.get('message')||'').trim(),status:'new'};
+  button.disabled=true;button.textContent='Submitting…';
+  try{
+   const client=window.supabase.createClient(window.SURYONIC_SUPABASE_URL,window.SURYONIC_SUPABASE_ANON_KEY);
+   const {error}=await client.from('customer_enquiries').insert(payload);if(error)throw error;
+   message.innerHTML='<div class="success">Thank you! Your enquiry has been received. Our team will contact you soon.</div>';form.reset();
+  }catch(err){console.error('Enquiry submission failed',err);message.innerHTML='<div class="notice">We could not submit your enquiry. Please call or WhatsApp <a href="https://wa.me/918797711255">+91 8797711255</a>.</div>';}
+  finally{button.disabled=false;button.textContent='Submit Enquiry →';}
+ });
+})();

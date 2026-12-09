@@ -1,6 +1,6 @@
 SURYONIC ENERGY - Nabinagar Local SEO Website
 Location: Nabinagar, Aurangabad, Bihar 824301
-Phone: +91 9905281688
+Phone: +91 8797711255
 Website base: https://suryonicenergy-droid.github.io/suryonicenergy/
 
 SEO included:
