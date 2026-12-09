@@ -111,6 +111,12 @@
    .reduce((sum,x)=>sum+Number(x.deal_amount||0),0);
 
   $('revenueCount').textContent=money(revenue);
+  const advances=rows.reduce((s,r)=>s+Number(r.advance_payment||0),0);
+  const outstanding=rows.reduce((s,r)=>s+Math.max(0,Number(r.deal_amount||0)-Number(r.advance_payment||0)),0);
+  const paid=rows.filter(r=>r.payment_status==='paid').length;
+  if($('advanceTotal'))$('advanceTotal').textContent=money(advances);
+  if($('outstandingTotal'))$('outstandingTotal').textContent=money(outstanding);
+  if($('paidCount'))$('paidCount').textContent=paid;
  }
 
  function localDate(value){
@@ -254,6 +260,10 @@
       </select>
       <label class="small">Next follow-up</label>
       <input class="field followup-field crm-field" type="date" data-id="${esc(r.id)}" value="${esc(r.follow_up_date||'')}">
+      <label class="small">Planned installation date</label>
+      <input class="field install-date-field crm-field" type="date" data-id="${esc(r.id)}" value="${esc(r.installation_date||'')}">
+      <label class="small">Installation completed date</label>
+      <input class="field install-done-field crm-field" type="date" data-id="${esc(r.id)}" value="${esc(r.installation_completed_date||'')}">
       <label class="small">Private notes / conversation log</label>
       <textarea class="field notes-field crm-field" data-id="${esc(r.id)}" rows="3" placeholder="Call details, site visit, customer response…">${esc(r.admin_notes||'')}</textarea>
      </td>
@@ -262,6 +272,10 @@
       <input class="field amount-field" type="number" min="0" step="0.01"
        data-id="${esc(r.id)}" value="${esc(r.deal_amount??0)}">
       <br>
+      <label class="small">Advance payment received (₹)</label>
+      <input class="field advance-field" type="number" min="0" step="0.01" data-id="${esc(r.id)}" value="${esc(r.advance_payment??0)}">
+      <small class="small">Balance due: <strong>${money(Math.max(0,Number(r.deal_amount||0)-Number(r.advance_payment||0)))}</strong></small><br>
+      <small class="small">Payment status: <strong>${Number(r.advance_payment||0)>=Number(r.deal_amount||0)&&Number(r.deal_amount||0)>0?'Paid':Number(r.advance_payment||0)>0?'Partial':'Pending'}</strong></small><br>
       <button class="btn save-row" data-id="${esc(r.id)}" type="button">Save</button>
       <button class="btn delete-row" data-id="${esc(r.id)}" type="button">Delete</button>
      </td>
@@ -284,12 +298,23 @@
   const amountField=document.querySelector('.amount-field[data-id="'+CSS.escape(id)+'"]');
   const stageField=document.querySelector('.stage-select[data-id="'+CSS.escape(id)+'"]');
   const followupField=document.querySelector('.followup-field[data-id="'+CSS.escape(id)+'"]');
-  if(!statusField||!notesField||!amountField||!stageField||!followupField)return;
+  const installDateField=document.querySelector('.install-date-field[data-id="'+CSS.escape(id)+'"]');
+  const installDoneField=document.querySelector('.install-done-field[data-id="'+CSS.escape(id)+'"]');
+  const advanceField=document.querySelector('.advance-field[data-id="'+CSS.escape(id)+'"]');
+  if(!statusField||!notesField||!amountField||!stageField||!followupField||!installDateField||!installDoneField||!advanceField)return;
   const status=statusField.value;
   const notes=notesField.value;
   const amount=Number(amountField.value);
   const stage=stageField.value;
   const followup=followupField.value||null;
+  const installationDate=installDateField.value||null;
+  const installationCompletedDate=installDoneField.value||null;
+  const advance=Number(advanceField.value);
+
+  if(!Number.isFinite(amount)||amount<0||!Number.isFinite(advance)||advance<0||advance>amount){
+   msg('dashboardMessage','Advance payment must be valid and cannot exceed the deal amount.','admin-error');
+   return;
+  }
 
   if(!Number.isFinite(amount)||amount<0){
    msg('dashboardMessage','Please enter a valid deal amount.','admin-error');
@@ -306,6 +331,10 @@
     deal_amount:amount,
     installation_stage:stage,
     follow_up_date:followup,
+    installation_date:installationDate,
+    installation_completed_date:installationCompletedDate,
+    advance_payment:advance,
+    payment_status:advance>=amount&&amount>0?'paid':advance>0?'partial':'pending',
     updated_at:new Date().toISOString()
    })
    .eq('id',id);
@@ -323,6 +352,10 @@
    item.deal_amount=amount;
    item.installation_stage=stage;
    item.follow_up_date=followup;
+   item.installation_date=installationDate;
+   item.installation_completed_date=installationCompletedDate;
+   item.advance_payment=advance;
+   item.payment_status=advance>=amount&&amount>0?'paid':advance>0?'partial':'pending';
   }
 
   updateCounts();
