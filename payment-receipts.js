@@ -41,11 +41,11 @@ function receiptNumber(){
  const d=new Date();const stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
  return 'SE-'+stamp+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
 }
-function makePdf(r){
+async function makePdf(r){
  if(!window.jspdf||!window.jspdf.jsPDF){say('formMessage','PDF library did not load. Please refresh and try again.','error');return;}
  const doc=new window.jspdf.jsPDF();
  doc.setDrawColor(20,91,55);doc.setLineWidth(0.8);doc.roundedRect(12,12,186,273,3,3);
- try{doc.addImage('assets/logo.png','PNG',18,18,27,27);}catch(e){}
+ try{const response=await fetch('assets/logo.png');if(response.ok){const blob=await response.blob();const data=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>resolve(null);reader.readAsDataURL(blob);});if(data)doc.addImage(data,'PNG',18,18,27,27);}}catch(e){}
  doc.setTextColor(20,91,55);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('SURYONIC ENERGY',51,27);
  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(70,80,75);
  doc.text('Residential Solar Solutions | PM Surya Ghar Support',51,34);
@@ -88,7 +88,7 @@ $('receiptForm').addEventListener('submit',async e=>{
  const {data,error}=await client.from('payment_receipts').insert(record).select('*').single();
  button.disabled=false;button.textContent='Save & Generate PDF Receipt';
  if(error){say('formMessage','Could not save receipt: '+error.message,'error');return;}
- makePdf(data);$('receiptForm').reset();$('paymentDate').value=today();$('paymentMode').value='upi';say('formMessage','Receipt saved and PDF downloaded.','ok');await loadReceipts();
+ await makePdf(data);$('receiptForm').reset();$('paymentDate').value=today();$('paymentMode').value='upi';say('formMessage','Receipt saved and PDF downloaded.','ok');await loadReceipts();
 });
 $('searchReceipts').addEventListener('input',renderReceipts);
 verifyAdmin();
