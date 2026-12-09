@@ -92,6 +92,7 @@
   updateCounts();
   updateDateReport();
   renderFollowups();
+  renderBusinessSummary();
 
   msg('dashboardMessage',rows.length+' enquiry record(s) loaded.','admin-ok');
  }
@@ -118,6 +119,24 @@
   const m=String(d.getMonth()+1).padStart(2,'0');
   const day=String(d.getDate()).padStart(2,'0');
   return y+'-'+m+'-'+day;
+ }
+
+ function renderBusinessSummary(){
+  const today=localDate(new Date());
+  const now=new Date();
+  const monthKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const todayEnquiries=rows.filter(r=>localDate(r.created_at)===today).length;
+  const todayFollowups=rows.filter(r=>r.follow_up_date===today).length;
+  const monthDeals=rows.filter(r=>
+   String(r.created_at||'').slice(0,7)===monthKey &&
+   ['converted','installed'].includes(r.status)
+  ).reduce((sum,r)=>sum+Number(r.deal_amount||0),0);
+  const totalRevenue=rows.filter(r=>['converted','installed'].includes(r.status))
+   .reduce((sum,r)=>sum+Number(r.deal_amount||0),0);
+  $('todayEnquiryCount').textContent=todayEnquiries;
+  $('todayFollowupCount').textContent=todayFollowups;
+  $('monthDealValue').textContent=money(monthDeals);
+  $('allTimeRevenue').textContent=money(totalRevenue);
  }
 
  function renderFollowups(){
@@ -288,6 +307,7 @@
   updateCounts();
   updateDateReport();
   renderFollowups();
+  renderBusinessSummary();
 
   msg('dashboardMessage','Customer record updated successfully.','admin-ok');
  }
@@ -320,6 +340,7 @@
   renderRows();
   updateCounts();
   updateDateReport();
+  renderBusinessSummary();
 
   msg('dashboardMessage','Enquiry deleted successfully.','admin-ok');
  }
