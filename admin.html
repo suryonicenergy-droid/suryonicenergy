@@ -123,6 +123,16 @@
 </div>
 
 
+<div class="report-box" id="monthlySalesReport">
+<strong>Monthly Sales Report</strong>
+<p class="small">Pichhle 12 mahino ki enquiry, converted/installed customers aur deal value.</p>
+<div class="admin-table-wrap"><table class="admin-table" style="min-width:650px">
+<thead><tr><th>Month</th><th>Enquiries</th><th>Converted</th><th>Installed</th><th>Deal Value</th></tr></thead>
+<tbody id="monthlySalesRows"><tr><td colspan="5">Loading monthly report…</td></tr></tbody>
+</table></div>
+<p class="small">Note: Month enquiry receive hone ki date ke hisaab se hai. Converted/Installed count current status par based hai; actual installation month alag se track karne ke liye installation date field abhi available nahi hai.</p>
+</div>
+
 <div class="report-box">
 <strong>Date-wise Enquiry Report</strong>
 <p class="small">Select a date to see enquiries and confirmed deal value for that day.</p>
@@ -214,6 +224,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin.js?v=businesssummary1"></script>
+<script src="admin.js?v=monthlysales1"></script>
 </body>
 </html>
