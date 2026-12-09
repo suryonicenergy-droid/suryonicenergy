@@ -91,6 +91,7 @@
   renderRows();
   updateCounts();
   updateDateReport();
+  renderFollowups();
 
   msg('dashboardMessage',rows.length+' enquiry record(s) loaded.','admin-ok');
  }
@@ -117,6 +118,32 @@
   const m=String(d.getMonth()+1).padStart(2,'0');
   const day=String(d.getDate()).padStart(2,'0');
   return y+'-'+m+'-'+day;
+ }
+
+ function renderFollowups(){
+  const target=$('followupRows');
+  if(!target)return;
+  const today=localDate(new Date());
+  const end=new Date();end.setDate(end.getDate()+7);
+  const endDate=localDate(end);
+  const due=rows.filter(r=>r.follow_up_date&&r.follow_up_date<=endDate)
+   .sort((a,b)=>String(a.follow_up_date).localeCompare(String(b.follow_up_date)));
+  const overdue=due.filter(r=>r.follow_up_date<today).length;
+  const todayCount=due.filter(r=>r.follow_up_date===today).length;
+  const upcoming=due.filter(r=>r.follow_up_date>today).length;
+  $('followupSummary').textContent=due.length
+   ? overdue+' overdue | '+todayCount+' due today | '+upcoming+' upcoming (next 7 days)'
+   :'No overdue or upcoming follow-ups in the next 7 days.';
+  target.innerHTML=due.length?due.map(r=>{
+   const label=r.follow_up_date<today?'OVERDUE':r.follow_up_date===today?'TODAY':'UPCOMING';
+   const wa=whatsappLink(r.mobile);
+   return '<tr><td><strong>'+esc(r.follow_up_date)+'</strong><br><small>'+label+'</small></td>'+
+    '<td>'+esc(r.name||'Customer')+'</td>'+
+    '<td><a href="tel:'+esc(r.mobile)+'">'+esc(r.mobile||'')+'</a>'+
+    (wa?'<br><a class="wa-btn" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</td>'+
+    '<td>'+esc(r.installation_stage||'Enquiry')+'</td>'+
+    '<td>'+esc(r.admin_notes||'—')+'</td></tr>';
+  }).join(''):'<tr><td colspan="5">No follow-ups due in this period.</td></tr>';
  }
 
  function updateDateReport(){
@@ -260,6 +287,7 @@
 
   updateCounts();
   updateDateReport();
+  renderFollowups();
 
   msg('dashboardMessage','Customer record updated successfully.','admin-ok');
  }
