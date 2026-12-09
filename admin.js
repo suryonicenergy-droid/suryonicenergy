@@ -68,6 +68,7 @@
 
   showDashboard(user);
   await loadEnquiries();
+  await loadExpenses();
   await loadReviews();
   await loadQuotationHistory();
  }
@@ -94,6 +95,7 @@
   renderFollowups();
   renderBusinessSummary();
   renderMonthlySalesReport();
+  renderFinanceSummary();
 
   msg('dashboardMessage',rows.length+' enquiry record(s) loaded.','admin-ok');
  }
@@ -363,6 +365,7 @@
   renderFollowups();
   renderBusinessSummary();
   renderMonthlySalesReport();
+  renderFinanceSummary();
 
   msg('dashboardMessage','Customer record updated successfully.','admin-ok');
  }
@@ -397,9 +400,76 @@
   updateDateReport();
   renderBusinessSummary();
   renderMonthlySalesReport();
+  renderFinanceSummary();
 
   msg('dashboardMessage','Enquiry deleted successfully.','admin-ok');
  }
+
+
+ // EXPENSE MANAGEMENT + ESTIMATED PROFIT
+ let expenseRows=[];
+ async function loadExpenses(){
+  const target=$('expenseRows');
+  if(!target)return;
+  msg('expenseMessage','Loading expenses…');
+  const {data,error}=await client.from('business_expenses')
+   .select('*').order('expense_date',{ascending:false}).limit(500);
+  if(error){
+   msg('expenseMessage','Could not load expenses: '+error.message,'admin-error');
+   target.innerHTML='<tr><td colspan="5">Could not load expenses.</td></tr>';
+   return;
+  }
+  expenseRows=data||[];
+  renderExpenses();
+  renderFinanceSummary();
+  msg('expenseMessage',expenseRows.length+' expense record(s) loaded.','admin-ok');
+ }
+ function renderExpenses(){
+  const target=$('expenseRows');if(!target)return;
+  target.innerHTML=expenseRows.length?expenseRows.map(x=>
+   '<tr><td>'+esc(x.expense_date)+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.description||'—')+'</td><td><strong>'+money(x.amount)+'</strong></td><td><button class="btn delete-expense" data-id="'+esc(x.id)+'" type="button">Delete</button></td></tr>'
+  ).join(''):'<tr><td colspan="5">No expenses recorded yet.</td></tr>';
+  target.querySelectorAll('.delete-expense').forEach(b=>b.addEventListener('click',()=>deleteExpense(b.dataset.id)));
+ }
+ function renderFinanceSummary(){
+  if(!$('totalExpenseValue'))return;
+  const sales=rows.filter(r=>['converted','installed'].includes(r.status)).reduce((s,r)=>s+Number(r.deal_amount||0),0);
+  const expenses=expenseRows.reduce((s,r)=>s+Number(r.amount||0),0);
+  const margin=sales-expenses;
+  const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const monthSales=rows.filter(r=>String(r.created_at||'').slice(0,7)===key&&['converted','installed'].includes(r.status)).reduce((s,r)=>s+Number(r.deal_amount||0),0);
+  const monthExpenses=expenseRows.filter(r=>String(r.expense_date||'').slice(0,7)===key).reduce((s,r)=>s+Number(r.amount||0),0);
+  $('financeSalesValue').textContent=money(sales);
+  $('totalExpenseValue').textContent=money(expenses);
+  $('estimatedProfitValue').textContent=money(margin);
+  $('monthExpenseValue').textContent=money(monthExpenses);
+  $('monthProfitValue').textContent=money(monthSales-monthExpenses);
+ }
+ async function saveExpense(){
+  const date=$('expenseDate').value||localDate(new Date());
+  const category=$('expenseCategory').value;
+  const description=$('expenseDescription').value.trim();
+  const amount=Number($('expenseAmount').value);
+  if(!category||!Number.isFinite(amount)||amount<=0){
+   msg('expenseMessage','Please select a category and enter an amount greater than zero.','admin-error');return;
+  }
+  const button=$('addExpenseButton');button.disabled=true;
+  const {error}=await client.from('business_expenses').insert({expense_date:date,category,description:description||null,amount});
+  button.disabled=false;
+  if(error){msg('expenseMessage','Could not save expense: '+error.message,'admin-error');return;}
+  $('expenseDescription').value='';$('expenseAmount').value='';
+  await loadExpenses();
+  msg('expenseMessage','Expense saved successfully.','admin-ok');
+ }
+ async function deleteExpense(id){
+  if(!confirm('Delete this expense record?'))return;
+  const {data,error}=await client.from('business_expenses').delete().eq('id',id).select('id');
+  if(error){msg('expenseMessage','Could not delete expense: '+error.message,'admin-error');return;}
+  if(!data||!data.length){msg('expenseMessage','Delete was not confirmed by the database.','admin-error');return;}
+  expenseRows=expenseRows.filter(x=>x.id!==id);renderExpenses();renderFinanceSummary();
+  msg('expenseMessage','Expense deleted.','admin-ok');
+ }
+ if($('addExpenseButton'))$('addExpenseButton').addEventListener('click',saveExpense);
 
  // CUSTOMER REVIEWS
 
@@ -507,6 +577,7 @@
 
  $('refreshButton').addEventListener('click',async()=>{
   await loadEnquiries();
+  await loadExpenses();
   await loadReviews();
   await loadQuotationHistory();
  });
