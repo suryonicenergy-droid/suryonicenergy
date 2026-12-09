@@ -127,6 +127,16 @@
 <div class="quote-actions"><button class="btn" id="generateQuoteButton" type="button">Generate PDF Quotation</button>
 <button class="btn outline" id="shareQuoteButton" type="button" disabled>Share PDF on WhatsApp</button></div>
 <p id="quoteMessage" class="small" role="status" aria-live="polite"></p></section>
+
+<section class="quote-box" id="quotationHistorySection">
+<h2>Saved Quotations</h2>
+<p class="small">Previously created quotations are stored here for later PDF download and WhatsApp sharing.</p>
+<p id="quotationHistoryMessage" class="small" role="status" aria-live="polite">Loading saved quotations…</p>
+<div class="admin-table-wrap"><table class="admin-table">
+<thead><tr><th>Date</th><th>Customer</th><th>System</th><th>Price</th><th>Est. subsidy</th><th>Actions</th></tr></thead>
+<tbody id="quotationHistoryRows"><tr><td colspan="6">Loading…</td></tr></tbody>
+</table></div>
+</section>
 <div class="admin-toolbar">
 <input class="field" id="searchEnquiries" type="search" placeholder="Search name, mobile or village">
 <span class="small">Newest enquiries appear first.</span>
