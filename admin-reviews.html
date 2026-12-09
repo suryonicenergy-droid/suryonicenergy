@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SURYONIC ENERGY | Admin Reviews</title>
+<title>SURYONIC ENERGY | Admin Dashboard</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/logo.png">
@@ -56,7 +56,7 @@
 <img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png">
 </a>
 <nav class="menu admin-nav" style="display:flex;flex-wrap:wrap;gap:8px">
-<a href="admin.html">Dashboard</a>
+<a href="admin.html" aria-current="page">Dashboard</a>
 <a href="admin-customers.html">Customers</a>
 <a href="admin-quotations.html">Quotations</a>
 <a href="admin-followups.html">Follow-ups</a>
@@ -147,7 +147,7 @@
 <p class="small">Note: Month enquiry receive hone ki date ke hisaab se hai. Converted/Installed count current status par based hai; actual installation month alag se track karne ke liye installation date field abhi available nahi hai.</p>
 </div>
 
-<div class="report-box">
+<div class="report-box" id="dateReportBox">
 <strong>Date-wise Enquiry Report</strong>
 <p class="small">Select a date to see enquiries and confirmed deal value for that day.</p>
 <input class="field" type="date" id="reportDate">
@@ -185,6 +185,7 @@
 <tbody id="quotationHistoryRows"><tr><td colspan="6">Loading…</td></tr></tbody>
 </table></div>
 </section>
+<div id="customerTableSection">
 <div class="admin-toolbar">
 <input class="field" id="searchEnquiries" type="search" placeholder="Search name, mobile or village">
 <span class="small">Newest enquiries appear first.</span>
@@ -207,7 +208,9 @@
 </tbody>
 </table>
 </div>
+</div>
 
+<div id="reviewsSection">
 <hr style="margin:30px 0">
 <h2>Customer Reviews</h2>
 <p class="small">Approve customer reviews before they appear publicly.</p>
@@ -232,12 +235,13 @@
 </div>
 </div>
 </div>
+</div>
 </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin.js?v=adminpages1"></script>
+<script src="admin.js?v=adminpages2"></script>
 </body>
 </html>
