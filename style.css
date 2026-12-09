@@ -212,3 +212,5 @@ footer a:hover{color:#ffd36b}
 .flow-mode{font-family:inherit;font-weight:800;font-size:13px}
 .flow-mode.active{background:linear-gradient(120deg,#082d55,#087b50);border-color:#087b50}
 @media(max-width:600px){.ongrid-scene{min-height:260px;padding:12px 8px 8px;background-position:center}.photo-flow .photo-labels text{font-size:18px}.flow-status{gap:7px;padding:7px 11px}.flow-status strong{font-size:12px}.flow-status span:last-child{font-size:11px}}
+
+.photo-flow .flow-solar,.photo-flow .flow-home{opacity:0}.photo-flow .flow-paths[data-flow~="solar"] .flow-solar{opacity:1}.photo-flow .flow-paths[data-flow~="home"] .flow-home{opacity:1}.photo-flow .flow-paths[data-flow~="grid"] .flow-grid{opacity:1}

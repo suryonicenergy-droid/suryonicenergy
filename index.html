@@ -20,7 +20,7 @@
   if(status) status.textContent=m.status;
   if(explain) explain.textContent=m.explain;
   if(paths) paths.querySelectorAll('.flow').forEach(p=>p.style.stroke=m.color);
-  dots.forEach(d=>d.style.display=m.flow==='off'?'none':'');
+  dots.forEach(d=>{const show=(d.classList.contains('dot-solar')&&m.flow.includes('solar'))||(d.classList.contains('dot-home')&&m.flow.includes('home'))||(d.classList.contains('dot-grid')&&m.flow.includes('grid'));d.style.display=show?'':'none';});
   if(key==='night'){
    const grid=paths.querySelector('.flow-grid'); if(grid) grid.style.animationDirection='reverse';
   } else { const grid=paths.querySelector('.flow-grid'); if(grid) grid.style.animationDirection=''; }
