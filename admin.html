@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SURYONIC ENERGY | Secure Admin</title>
+<title>SURYONIC ENERGY | Admin Dashboard</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/logo.png">
@@ -38,17 +38,31 @@
 .quote-result strong{font-size:20px}
 .quote-actions{display:flex;gap:10px;flex-wrap:wrap}
 .quote-note{font-size:12px;color:#59665f;line-height:1.5}
+.admin-nav a{font-size:13px;font-weight:800;padding:8px 10px;border-radius:9px;background:#f0f6f2;color:#145b37;text-decoration:none;white-space:nowrap}
+.admin-nav a:hover,.admin-nav a[aria-current="page"]{background:#0b5f36;color:#fff}
+.admin-page-customers #businessSummaryBox,.admin-page-customers #followupReminderBox,.admin-page-customers .stat-grid,.admin-page-customers #monthlySalesReport,.admin-page-customers #dateReportBox,.admin-page-customers #quotationSection,.admin-page-customers #quotationHistorySection,.admin-page-customers #reviewsSection{display:none!important}
+.admin-page-quotations #businessSummaryBox,.admin-page-quotations #followupReminderBox,.admin-page-quotations .stat-grid,.admin-page-quotations #monthlySalesReport,.admin-page-quotations #dateReportBox,.admin-page-quotations #customerTableSection,.admin-page-quotations #reviewsSection{display:none!important}
+.admin-page-followups #businessSummaryBox,.admin-page-followups .stat-grid,.admin-page-followups #monthlySalesReport,.admin-page-followups #dateReportBox,.admin-page-followups #quotationSection,.admin-page-followups #quotationHistorySection,.admin-page-followups #customerTableSection,.admin-page-followups #reviewsSection{display:none!important}
+.admin-page-reports #followupReminderBox,.admin-page-reports #quotationSection,.admin-page-reports #quotationHistorySection,.admin-page-reports #customerTableSection,.admin-page-reports #reviewsSection{display:none!important}
+.admin-page-reviews #businessSummaryBox,.admin-page-reviews #followupReminderBox,.admin-page-reviews .stat-grid,.admin-page-reviews #monthlySalesReport,.admin-page-reviews #dateReportBox,.admin-page-reviews #quotationSection,.admin-page-reviews #quotationHistorySection,.admin-page-reviews #customerTableSection{display:none!important}
+.admin-page-dashboard #monthlySalesReport,.admin-page-dashboard #dateReportBox,.admin-page-dashboard #quotationSection,.admin-page-dashboard #quotationHistorySection,.admin-page-dashboard #customerTableSection,.admin-page-dashboard #reviewsSection{display:none!important}
+@media(max-width:900px){.admin-nav{width:100%;justify-content:flex-start}.admin-nav a{font-size:12px;padding:8px 9px}}
 </style>
 </head>
-<body>
+<body data-admin-page="dashboard">
 <header>
 <div class="wrap nav">
 <a href="index.html">
 <img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png">
 </a>
-<nav class="menu" style="display:flex">
+<nav class="menu admin-nav" style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="admin.html" aria-current="page">Dashboard</a>
+<a href="admin-customers.html">Customers</a>
+<a href="admin-quotations.html">Quotations</a>
+<a href="admin-followups.html">Follow-ups</a>
+<a href="admin-reports.html">Reports</a>
+<a href="admin-reviews.html">Reviews</a>
 <a href="index.html">Website</a>
-<a href="contact.html">Contact</a>
 </nav>
 </div>
 </header>
@@ -224,6 +238,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin.js?v=monthlysales1"></script>
+<script src="admin.js?v=adminpages1"></script>
 </body>
 </html>
