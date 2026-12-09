@@ -10,6 +10,60 @@
 <link rel="icon" href="assets/logo.png">
 <style>
 .portal-wrap{max-width:850px;margin:auto}.portal-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:18px 0}.portal-form{max-width:480px}.portal-form label{display:block;margin:12px 0 5px}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.portal-stat{background:#f2f7f4;border-radius:12px;padding:14px}.portal-stat span{display:block;font-size:13px;color:#52645a}.portal-stat strong{display:block;margin-top:5px;font-size:17px;overflow-wrap:anywhere}.portal-status{padding:12px;border-radius:10px;background:#f2f7f4;margin:12px 0}.portal-error{color:#a52222}.portal-ok{color:#137a45}.portal-hidden{display:none!important}.portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.portal-divider{margin:20px 0;border:0;border-top:1px solid #e5ece8}.portal-otp{max-width:480px;margin-top:12px}
+
+/* SURYONIC ENERGY customer portal — premium responsive theme */
+body{background:#f3f6fb;color:#19324b}
+.top{background:#102f52;color:#eaf2fb;font-weight:700;letter-spacing:.02em}
+header{background:#fff;border-bottom:1px solid #e1e8f1;box-shadow:0 5px 22px rgba(16,43,69,.06)}
+header .nav{min-height:76px}
+header .brand img{max-width:190px;max-height:58px;object-fit:contain}
+header .menu a[aria-current=page]{color:#2459a6;font-weight:900}
+.page-head{background:linear-gradient(120deg,#102f52 0%,#174d70 58%,#493b7b 100%);padding:42px 0 36px}
+.page-head .pill{display:inline-flex;background:#e5efff;color:#174b80;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:900;letter-spacing:.1em}
+.page-head h1{color:#fff;font-size:clamp(27px,4vw,40px);letter-spacing:-.035em;margin:13px 0 8px}
+.page-head .lead{color:#e3edf8;max-width:720px;line-height:1.65}
+.portal-wrap{max-width:900px}
+.portal-card{background:#fff;border:1px solid #dfe7f1;border-radius:20px;padding:clamp(17px,3vw,26px);box-shadow:0 12px 30px rgba(21,43,75,.07);margin:18px 0}
+.portal-card h2{color:#173b60;font-size:clamp(21px,3vw,27px);letter-spacing:-.025em}
+.portal-card h3{color:#254d73}
+.portal-form{max-width:520px}
+.portal-form label{font-size:13px;font-weight:800;color:#405a73;margin:14px 0 6px}
+.portal-form .field{width:100%;min-height:46px;border:1px solid #d8e2ee;border-radius:11px;background:#fbfcfe;padding:11px 13px}
+.portal-form .field:focus{outline:3px solid rgba(47,105,180,.13);border-color:#3976bd}
+.portal-actions{gap:9px}
+.portal-actions .btn{border-radius:11px;min-height:43px;font-weight:800;background:#087a55}
+.portal-actions .btn.outline{background:#fff;color:#2459a6;border:1px solid #cbd9eb}
+.portal-actions .btn.outline:hover{background:#edf4ff}
+.portal-divider{border-top-color:#e4eaf2}
+.portal-status{background:#edf4ff;border:1px solid #d7e5f8;color:#294f79;border-radius:12px;padding:13px}
+.portal-error{color:#b42318!important}.portal-ok{color:#087a43!important}
+.portal-stat{border:1px solid #dce5f0;border-left:4px solid #2864b4;background:#edf4ff;border-radius:13px;padding:14px;min-width:0}
+.portal-stat:nth-child(6n+2){background:#f3edff;border-color:#e2d8fa;border-left-color:#8052c5}
+.portal-stat:nth-child(6n+3){background:#fff3e7;border-color:#f4dfca;border-left-color:#d47a25}
+.portal-stat:nth-child(6n+4){background:#e9f7f4;border-color:#d2ebe4;border-left-color:#168477}
+.portal-stat:nth-child(6n+5){background:#fff0f2;border-color:#f4dce1;border-left-color:#bd4c63}
+.portal-stat:nth-child(6n){background:#f0f2f6;border-color:#dfe4ec;border-left-color:#68788e}
+.portal-stat span{color:#536a82;font-weight:700}
+.portal-stat strong{color:#1d4e84;font-size:17px;line-height:1.35}
+.portal-stat:nth-child(6n+2) strong{color:#7040b1}
+.portal-stat:nth-child(6n+3) strong{color:#a95b12}
+.portal-stat:nth-child(6n+4) strong{color:#13796c}
+.portal-stat:nth-child(6n+5) strong{color:#ad3d55}
+.portal-card .portal-card{box-shadow:none;background:#fbfcff;border-color:#e4eaf2}
+.portal-card .small{line-height:1.55;color:#63758a}
+@media(max-width:700px){
+ header .nav{min-height:66px}
+ header .brand img{max-width:145px}
+ .page-head{padding:30px 0 25px}
+ .portal-card{border-radius:16px;padding:15px}
+ .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .portal-stat{padding:11px}
+ .portal-stat strong{font-size:15px}
+ .portal-actions .btn{flex:1}
+}
+@media(max-width:380px){.portal-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.portal-card,.portal-actions .btn{transition:none!important}}
+
 </style>
 </head>
 <body>
