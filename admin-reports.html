@@ -170,6 +170,33 @@
 <p class="small">Note: Month enquiry receive hone ki date ke hisaab se hai. Converted/Installed count current status par based hai; actual installation month alag se track karne ke liye installation date field abhi available nahi hai.</p>
 </div>
 
+
+<div class="report-box" id="financeDashboard">
+<strong>Sales, Expenses &amp; Estimated Profit</strong>
+<p class="small">Confirmed deal value minus expenses you record here. This is an estimate, not cash-in-hand profit; unrecorded costs and pending customer payments are not included.</p>
+<div class="stat-grid" style="margin:12px 0">
+<div class="stat"><b id="financeSalesValue">₹0</b><span>Confirmed Deal Value</span></div>
+<div class="stat"><b id="totalExpenseValue">₹0</b><span>Total Recorded Expenses</span></div>
+<div class="stat"><b id="estimatedProfitValue">₹0</b><span>Estimated Profit / Margin</span></div>
+<div class="stat"><b id="monthExpenseValue">₹0</b><span>This Month's Expenses</span></div>
+<div class="stat"><b id="monthProfitValue">₹0</b><span>This Month's Estimated Margin</span></div>
+</div>
+<h3>Record a Business Expense</h3>
+<div class="quote-grid">
+<div><label for="expenseDate">Expense date</label><input class="field" id="expenseDate" type="date"></div>
+<div><label for="expenseCategory">Category</label><select class="field" id="expenseCategory"><option value="">Select category</option><option>Solar Panels / Equipment</option><option>Labour</option><option>Transport / Fuel</option><option>Marketing</option><option>Tools / Maintenance</option><option>Office / Other</option></select></div>
+<div><label for="expenseDescription">Description</label><input class="field" id="expenseDescription" type="text" placeholder="e.g. Site transport"></div>
+<div><label for="expenseAmount">Amount (₹)</label><input class="field" id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
+</div>
+<button class="btn" id="addExpenseButton" type="button">Save Expense</button>
+<p id="expenseMessage" class="small" role="status" aria-live="polite">Expenses will load after admin sign-in.</p>
+<h3>Expense History</h3>
+<div class="admin-table-wrap"><table class="admin-table" style="min-width:650px">
+<thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody id="expenseRows"><tr><td colspan="5">Loading expenses…</td></tr></tbody>
+</table></div>
+</div>
+
 <div class="report-box" id="dateReportBox">
 <strong>Date-wise Enquiry Report</strong>
 <p class="small">Select a date to see enquiries and confirmed deal value for that day.</p>
@@ -265,7 +292,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin.js?v=paymenttrack2"></script>
+<script src="admin.js?v=finance1"></script>
 <script>
 (()=>{const toggle=document.getElementById("adminMenuToggle");const nav=document.querySelector(".nav");if(toggle&&nav){toggle.addEventListener("click",()=>{const opened=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(opened));toggle.setAttribute("aria-label",opened?"Close admin menu":"Open admin menu");});nav.querySelectorAll(".admin-nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open admin menu");}));}})();
 </script>
