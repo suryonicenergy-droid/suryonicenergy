@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURYONIC ENERGY | Site Visit Management</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.png">
+<style>
+.site-shell{max-width:1100px;margin:auto}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.site-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.site-grid label{display:block;font-size:13px;margin:0 0 5px}.site-grid textarea{min-height:85px}
+.site-table-wrap{overflow-x:auto}.site-table{width:100%;border-collapse:collapse;min-width:780px}.site-table th,.site-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.site-table th{background:#f4f8f6}
+.site-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.site-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.site-stats div{background:#f4f8f6;padding:14px;border-radius:12px}.site-stats b{display:block;font-size:22px}
+.site-message{font-size:14px}.site-error{color:#a52222}.site-ok{color:#137a45}.site-nav{display:flex;gap:8px;flex-wrap:wrap}.site-nav a{padding:9px 12px;background:#f0f6f2;border-radius:9px;color:#145b37;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="index.html"><img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png"></a>
+<nav class="site-nav"><a href="admin.html">Admin Dashboard</a><a href="admin-customers.html">Customers</a><a href="admin-followups.html">Follow-ups</a><a href="index.html">Website</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap"><span class="pill">PRIVATE ADMIN</span><h1>Site Visit Management</h1><p class="lead" style="margin-left:0">Customer rooftop inspection, measurements, photos and visit report.</p></div></section>
+<section class="section"><div class="wrap site-shell">
+<div class="panel" id="loginPanel"><h2>Admin Login</h2><form id="loginForm" class="site-grid">
+<div><label for="email">Email</label><input class="field" id="email" type="email" required autocomplete="username"></div>
+<div><label for="password">Password</label><input class="field" id="password" type="password" required autocomplete="current-password"></div>
+<div style="align-self:end"><button class="btn" type="submit" id="loginButton">Sign In</button></div>
+</form><p id="loginMessage" class="site-message" aria-live="polite"></p></div>
+<div id="appPanel" hidden>
+<div class="panel">
+<div class="site-toolbar"><div><h2>Record a Site Visit</h2><p class="small">Choose a customer, enter rooftop details and save the inspection report.</p></div><button class="btn outline" id="logoutButton" type="button">Sign Out</button></div>
+<form id="visitForm">
+<input type="hidden" id="visitId">
+<div class="site-grid">
+<div><label for="customer">Customer *</label><select class="field" id="customer" required><option value="">Select customer</option></select></div>
+<div><label for="visitDate">Visit date *</label><input class="field" id="visitDate" type="date" required></div>
+<div><label for="visitStatus">Visit status</label><select class="field" id="visitStatus"><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="rescheduled">Rescheduled</option><option value="cancelled">Cancelled</option></select></div>
+<div><label for="roofType">Roof type</label><select class="field" id="roofType"><option value="">Select</option><option>RCC Concrete</option><option>Metal Sheet</option><option>Tile</option><option>Other</option></select></div>
+<div><label for="roofArea">Usable roof area (sq ft)</label><input class="field" id="roofArea" type="number" min="0" step="0.1"></div>
+<div><label for="roofDirection">Roof direction</label><select class="field" id="roofDirection"><option value="">Select</option><option>South</option><option>South-East</option><option>South-West</option><option>East</option><option>West</option><option>North</option><option>Multiple directions</option></select></div>
+<div><label for="shadowStatus">Shade / shadow</label><select class="field" id="shadowStatus"><option value="">Select</option><option>No significant shade</option><option>Partial shade</option><option>Heavy shade</option><option>Needs assessment</option></select></div>
+<div><label for="capacity">Estimated capacity (kW)</label><input class="field" id="capacity" type="number" min="0" step="0.1"></div>
+<div><label for="siteAddress">Site address / village</label><input class="field" id="siteAddress" placeholder="Customer installation address"></div>
+<div><label for="mapLocation">Google Maps location link</label><input class="field" id="mapLocation" type="url" placeholder="https://maps.google.com/..."></div>
+<div><label for="photoUrls">Photo links (one URL per line)</label><textarea class="field" id="photoUrls" placeholder="Paste Google Drive / image links"></textarea></div>
+<div><label for="structureNotes">Structure / electrical notes</label><textarea class="field" id="structureNotes" placeholder="Roof strength, cable route, meter, earthing..."></textarea></div>
+<div style="grid-column:1/-1"><label for="visitReport">Site visit report / next action</label><textarea class="field" id="visitReport" placeholder="Inspection findings and next steps"></textarea></div>
+</div>
+<div class="site-toolbar" style="margin-top:14px"><div><button class="btn" type="submit" id="saveButton">Save Site Visit</button> <button class="btn outline" type="button" id="resetButton">Clear Form</button></div><span id="formMessage" class="site-message" aria-live="polite"></span></div>
+</form></div>
+<div class="panel"><div class="site-toolbar"><div><h2>Site Visit Records</h2><p class="small">Edit saved visits or review a customer's inspection history.</p></div><input class="field" id="searchVisits" type="search" placeholder="Search customer / mobile / village"></div>
+<div class="site-stats"><div><b id="totalVisits">0</b><span>Total visits</span></div><div><b id="completedVisits">0</b><span>Completed</span></div><div><b id="scheduledVisits">0</b><span>Scheduled</span></div><div><b id="rescheduledVisits">0</b><span>Rescheduled</span></div></div>
+<p id="listMessage" class="site-message" aria-live="polite"></p><div class="site-table-wrap"><table class="site-table"><thead><tr><th>Date / Status</th><th>Customer</th><th>Roof details</th><th>Capacity</th><th>Report / Location</th><th>Action</th></tr></thead><tbody id="visitRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+</div></div>
+</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="site-visits.js?v=1"></script>
+</body></html>
