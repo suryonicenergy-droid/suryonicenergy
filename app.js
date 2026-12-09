@@ -1,3 +1,4 @@
+
 const menu=document.querySelector('.menu'),hamb=document.querySelector('.hamb');
 
 if(hamb&&menu){
@@ -54,18 +55,31 @@ function submitReview(e){
     return;
   }
 
+  const name=String(f.get('name')||'').trim();
+  const location=String(f.get('location')||'').trim();
+  const rating=Number(f.get('rating'));
+  const reviewText=String(f.get('text')||'').trim();
+
+  if(!name||!location||!reviewText||!Number.isInteger(rating)||rating<1||rating>5){
+    if(msg)msg.textContent='Please fill all required fields and select a valid rating.';
+    return;
+  }
+
   const save=async(photo)=>{
     try{
-      const {error}=await reviewClient
+      if(msg)msg.textContent='Submitting your review...';
+
+      const {data,error}=await reviewClient
         .from('customer_reviews')
         .insert({
-          name:String(f.get('name')||'').trim(),
-          location:String(f.get('location')||'').trim(),
-          rating:Number(f.get('rating')),
-          review_text:String(f.get('text')||'').trim(),
+          name,
+          location,
+          rating,
+          review_text:reviewText,
           photo:photo||null,
           status:'pending'
-        });
+        })
+        .select();
 
       if(error)throw error;
 
@@ -76,10 +90,17 @@ function submitReview(e){
       form.reset();
 
     }catch(err){
-      console.error('Review submission failed',err);
+      console.error('Review submission failed:',err);
+
+      const details=[
+        err.message,
+        err.details,
+        err.hint,
+        err.code
+      ].filter(Boolean).join(' | ');
 
       if(msg){
-        msg.innerHTML='<div class="notice">Review submit nahi hua. Please try again.</div>';
+        msg.innerHTML='<div class="notice">Review submission error: '+escapeHTML(details||'Unknown error. Please try again.')+'</div>';
       }
     }
   };
@@ -88,6 +109,11 @@ function submitReview(e){
 
     if(file.size>1024*1024){
       if(msg)msg.textContent='Please upload a photo smaller than 1 MB.';
+      return;
+    }
+
+    if(!file.type.startsWith('image/')){
+      if(msg)msg.textContent='Please select a valid image.';
       return;
     }
 
@@ -117,27 +143,29 @@ async function showApprovedReviews(){
     return;
   }
 
-  const {data,error}=await reviewClient
-    .from('customer_reviews')
-    .select('*')
-    .eq('status','approved')
-    .order('created_at',{ascending:false});
+  try{
+    const {data,error}=await reviewClient
+      .from('customer_reviews')
+      .select('*')
+      .eq('status','approved')
+      .order('created_at',{ascending:false});
 
-  if(error){
-    console.error('Loading reviews failed',error);
+    if(error)throw error;
+
+    box.innerHTML=data.length?data.map(r=>`
+      <div class="card review">
+        <div class="stars">${'★'.repeat(Math.min(5,Math.max(0,r.rating)))}${'☆'.repeat(5-Math.min(5,Math.max(0,r.rating)))}</div>
+        <b>${escapeHTML(r.name)}</b>
+        <div class="small">${escapeHTML(r.location)}</div>
+        ${r.photo?`<img class="review-photo" src="${escapeHTML(r.photo)}" alt="Customer photo" loading="lazy">`:''}
+        <p>${escapeHTML(r.review_text)}</p>
+      </div>
+    `).join(''):'<div class="notice">Customer reviews will appear here after approval.</div>';
+
+  }catch(err){
+    console.error('Loading reviews failed:',err);
     box.innerHTML='<div class="notice">Reviews could not be loaded.</div>';
-    return;
   }
-
-  box.innerHTML=data.length?data.map(r=>`
-    <div class="card review">
-      <div class="stars">${'★'.repeat(Math.min(5,Math.max(0,r.rating)))}${'☆'.repeat(5-Math.min(5,Math.max(0,r.rating)))}</div>
-      <b>${escapeHTML(r.name)}</b>
-      <div class="small">${escapeHTML(r.location)}</div>
-      ${r.photo?`<img class="review-photo" src="${escapeHTML(r.photo)}" alt="Customer photo" loading="lazy">`:''}
-      <p>${escapeHTML(r.review_text)}</p>
-    </div>
-  `).join(''):'<div class="notice">Customer reviews will appear here after approval.</div>';
 }
 
 showApprovedReviews();
