@@ -81,3 +81,35 @@ body[class^="admin-page-"] .site-toolbar, body[class^="admin-page-"] .receipt-to
 body[class^="admin-page-"] .site-grid, body[class^="admin-page-"] .receipt-grid {gap:14px}
 body[class^="admin-page-"] .site-message, body[class^="admin-page-"] .receipt-message {color:var(--se-muted);line-height:1.5}
 @media(max-width:700px){body[class^="admin-page-"] .site-nav,body[class^="admin-page-"] .receipt-nav{gap:6px}body[class^="admin-page-"] .site-nav a,body[class^="admin-page-"] .receipt-nav a{font-size:12px;padding:8px 9px}body[class^="admin-page-"] .panel,body[class^="admin-page-"] .receipt-panel{padding:14px;border-radius:16px}}
+
+
+/* Premium colour differentiation: keep the brand green, give each metric its own accent */
+body[class^="admin-page-"] .page-head{background:linear-gradient(115deg,#eaf1fb 0%,#f5f7fc 52%,#f1ecfa 100%)}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+1),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+1),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+1){background:linear-gradient(145deg,#edf4ff,#e2edff);border-color:#d6e4fb}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+1) b{color:#2459a6}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+2),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+2),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+2){background:linear-gradient(145deg,#f3edff,#ebe3ff);border-color:#e2d8fa}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+2) b{color:#7044ae}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+3),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+3),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+3){background:linear-gradient(145deg,#fff4e8,#ffead6);border-color:#f7dfc7}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+3) b{color:#b66516}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+4),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+4),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+4){background:linear-gradient(145deg,#e8f8f6,#dff3ef);border-color:#d1ebe5}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+4) b{color:#13796c}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+5),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+5),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+5){background:linear-gradient(145deg,#fff0f1,#ffe4e8);border-color:#f7d8de}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+5) b{color:#b53c55}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+6),
+body[class^="admin-page-"] .site-stats div:nth-child(6n+6),
+body[class^="admin-page-"] .receipt-stat:nth-child(6n+6){background:linear-gradient(145deg,#f1f3f6,#e7ebf1);border-color:#dce2e9}
+body[class^="admin-page-"] .stat-grid .stat:nth-child(6n+6) b{color:#526174}
+body[class^="admin-page-"] .admin-table th{background:#eaf0f8;color:#294866}
+body[class^="admin-page-"] .admin-nav a[aria-current=page]{background:#173f68!important}
+body[class^="admin-page-"] .admin-nav a:hover{background:#eaf1fb!important;color:#2459a6!important}
+body[class^="admin-page-"] .admin-actions .btn:not(.outline),body[class^="admin-page-"] #loginButton{background:#087a55}
