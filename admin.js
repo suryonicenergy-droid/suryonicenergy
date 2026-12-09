@@ -68,6 +68,7 @@
   showDashboard(user);
   await loadEnquiries();
   await loadReviews();
+  await loadQuotationHistory();
  }
 
  async function loadEnquiries(){
@@ -389,6 +390,7 @@
  $('refreshButton').addEventListener('click',async()=>{
   await loadEnquiries();
   await loadReviews();
+  await loadQuotationHistory();
  });
 
  $('searchEnquiries').addEventListener('input',renderRows);
@@ -431,7 +433,7 @@
    return await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>resolve(null);reader.readAsDataURL(blob);});
   }catch(e){return null;}
  }
- async function generateQuotation(){
+ async function generateQuotation(saveRecord=true){
   const name=quoteEl('quoteName').value.trim(),mobile=quoteEl('quoteMobile').value.trim(),city=quoteEl('quoteCity').value.trim();
   const kw=Number(quoteEl('quoteKw').value),price=Number(quoteEl('quotePrice').value);
   if(!name||!mobile||!Number.isInteger(kw)||kw<1||kw>20||!Number.isFinite(price)||price<=0){msg('quoteMessage','Select a customer and enter a valid whole-number kW size and quotation price.','admin-error');return;}
@@ -459,9 +461,19 @@
   pdf.text(pdf.splitTextToSize(note,180),14,194);pdf.text('Thank you for choosing SURYONIC ENERGY.',14,225);
   pdf.text('Authorized Signature: ____________________',14,245);
   lastQuoteBlob=pdf.output('blob');
+  if(saveRecord){
+   const selected=rows.find(x=>x.id===quoteEl('quoteCustomer').value);
+   const {error:saveError}=await client.from('customer_quotations').insert({
+    enquiry_id:selected?.id||null,customer_name:name,customer_mobile:mobile,customer_city:city,
+    system_size_kw:kw,quotation_price:price,customer_type:eligible?'residential':'other',
+    central_subsidy:s.central,state_assistance:s.state,total_subsidy:s.total,estimated_net_cost:net
+   });
+   if(saveError){msg('quoteMessage','PDF created, but quotation record could not be saved: '+saveError.message+' (Run the one-time SQL setup shown in chat.)','admin-error');}
+   else{await loadQuotationHistory();msg('quoteMessage','PDF generated and quotation saved successfully.','admin-ok');}
+  }
   const fileName='SURYONIC-Quotation-'+name.replace(/[^a-z0-9]/gi,'-')+'.pdf';
   pdf.save(fileName);quoteEl('shareQuoteButton').disabled=false;quoteEl('shareQuoteButton').dataset.filename=fileName;
-  msg('quoteMessage','PDF generated. You can now share it on WhatsApp.','admin-ok');
+  if(!saveRecord)msg('quoteMessage','Previous quotation PDF regenerated.','admin-ok');
  }
  async function shareQuotation(){
   if(!lastQuoteBlob){msg('quoteMessage','Generate the PDF first.','admin-error');return;}
@@ -481,6 +493,29 @@
   let phone=mobile;if(phone.length===10)phone='91'+phone;
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message.replace('Detailed quotation PDF is attached.','Please attach the downloaded quotation PDF to this message before sending.')),'_blank');
   msg('quoteMessage','WhatsApp message prepared. Attach the downloaded PDF manually, then send.','admin-ok');
+ }
+ async function loadQuotationHistory(){
+  const target=quoteEl('quotationHistoryRows');if(!target)return;
+  const {data,error}=await client.from('customer_quotations').select('*').order('created_at',{ascending:false}).limit(200);
+  if(error){target.innerHTML='<tr><td colspan="6">Could not load saved quotations. Run the one-time SQL setup in chat.</td></tr>';msg('quotationHistoryMessage','Quotation history: '+error.message,'admin-error');return;}
+  renderQuotationHistory(data||[]);
+ }
+ function renderQuotationHistory(items){
+  const target=quoteEl('quotationHistoryRows');if(!target)return;
+  target.innerHTML=items.length?items.map(q=>'<tr>'+
+   '<td>'+esc(new Date(q.created_at).toLocaleString('en-IN'))+'</td>'+
+   '<td><strong>'+esc(q.customer_name)+'</strong><br>'+esc(q.customer_mobile)+'<br>'+esc(q.customer_city||'')+'</td>'+
+   '<td>'+esc(q.system_size_kw)+' kW</td><td>'+quoteMoney(q.quotation_price)+'</td><td>'+quoteMoney(q.total_subsidy)+'</td>'+
+   '<td><button class="btn outline quote-history-pdf" data-id="'+esc(q.id)+'" type="button">Download PDF</button> <button class="btn quote-history-wa" data-id="'+esc(q.id)+'" type="button">WhatsApp</button></td></tr>'
+  ).join(''):'<tr><td colspan="6">No saved quotations yet.</td></tr>';
+  msg('quotationHistoryMessage',items.length+' saved quotation(s).','admin-ok');
+  target.querySelectorAll('.quote-history-pdf,.quote-history-wa').forEach(btn=>btn.addEventListener('click',async()=>{
+   const q=items.find(x=>x.id===btn.dataset.id);if(!q)return;
+   quoteEl('quoteName').value=q.customer_name||'';quoteEl('quoteMobile').value=q.customer_mobile||'';quoteEl('quoteCity').value=q.customer_city||'';
+   quoteEl('quoteKw').value=q.system_size_kw;quoteEl('quotePrice').value=q.quotation_price;quoteEl('quoteType').value=q.customer_type||'residential';
+   updateQuoteEstimate();await generateQuotation(false);
+   if(btn.classList.contains('quote-history-wa'))await shareQuotation();
+  }));
  }
  if(quoteEl('quoteCustomer')){
   quoteEl('quoteCustomer').addEventListener('change',fillQuoteCustomer);
