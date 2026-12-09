@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURYONIC ENERGY | Admin Customers</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.png">
+<style>
+.admin-shell{max-width:1100px;margin:auto}
+.admin-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.admin-form{max-width:460px}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:900px}
+.admin-table th,.admin-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.admin-table th{background:#f4f8f6}
+.admin-table select,.admin-table textarea,.admin-table input{min-width:130px}
+.admin-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.admin-toolbar input{max-width:330px}
+.admin-error{color:#a52222}
+.admin-ok{color:#137a45}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-hidden{display:none!important}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:20px 0}
+.stat-grid .stat{background:#f4f8f6;padding:16px;border-radius:12px}
+.stat-grid .stat b{display:block;font-size:23px}
+.stat-grid .stat span{font-size:13px}
+.wa-btn{display:inline-block;background:#16834a;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;margin-top:7px}
+.amount-field{width:120px}
+.crm-field{min-width:145px!important;margin:5px 0}
+.report-box{background:#f4f8f6;padding:14px;border-radius:12px;margin:16px 0}
+.quote-box{border:1px solid var(--line);border-radius:16px;padding:18px;margin:24px 0;background:#fbfdfc}
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.quote-grid label{display:block;font-size:13px;margin-bottom:5px}
+.quote-result{background:#eef7f0;border-radius:12px;padding:14px;margin:14px 0}
+.quote-result strong{font-size:20px}
+.quote-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quote-note{font-size:12px;color:#59665f;line-height:1.5}
+.admin-nav a{font-size:13px;font-weight:800;padding:8px 10px;border-radius:9px;background:#f0f6f2;color:#145b37;text-decoration:none;white-space:nowrap}
+.admin-nav a:hover,.admin-nav a[aria-current="page"]{background:#0b5f36;color:#fff}
+.admin-page-customers #businessSummaryBox,.admin-page-customers #followupReminderBox,.admin-page-customers .stat-grid,.admin-page-customers #monthlySalesReport,.admin-page-customers #dateReportBox,.admin-page-customers #quotationSection,.admin-page-customers #quotationHistorySection,.admin-page-customers #reviewsSection{display:none!important}
+.admin-page-quotations #businessSummaryBox,.admin-page-quotations #followupReminderBox,.admin-page-quotations .stat-grid,.admin-page-quotations #monthlySalesReport,.admin-page-quotations #dateReportBox,.admin-page-quotations #customerTableSection,.admin-page-quotations #reviewsSection{display:none!important}
+.admin-page-followups #businessSummaryBox,.admin-page-followups .stat-grid,.admin-page-followups #monthlySalesReport,.admin-page-followups #dateReportBox,.admin-page-followups #quotationSection,.admin-page-followups #quotationHistorySection,.admin-page-followups #customerTableSection,.admin-page-followups #reviewsSection{display:none!important}
+.admin-page-reports #followupReminderBox,.admin-page-reports #quotationSection,.admin-page-reports #quotationHistorySection,.admin-page-reports #customerTableSection,.admin-page-reports #reviewsSection{display:none!important}
+.admin-page-reviews #businessSummaryBox,.admin-page-reviews #followupReminderBox,.admin-page-reviews .stat-grid,.admin-page-reviews #monthlySalesReport,.admin-page-reviews #dateReportBox,.admin-page-reviews #quotationSection,.admin-page-reviews #quotationHistorySection,.admin-page-reviews #customerTableSection{display:none!important}
+.admin-page-dashboard #monthlySalesReport,.admin-page-dashboard #dateReportBox,.admin-page-dashboard #quotationSection,.admin-page-dashboard #quotationHistorySection,.admin-page-dashboard #customerTableSection,.admin-page-dashboard #reviewsSection{display:none!important}
+@media(max-width:900px){.admin-nav{width:100%;justify-content:flex-start}.admin-nav a{font-size:12px;padding:8px 9px}}
+</style>
+</head>
+<body data-admin-page="customers">
+<header>
+<div class="wrap nav">
+<a href="index.html">
+<img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png">
+</a>
+<nav class="menu admin-nav" style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="admin.html">Dashboard</a>
+<a href="admin-customers.html" aria-current="page">Customers</a>
+<a href="admin-quotations.html">Quotations</a>
+<a href="admin-followups.html">Follow-ups</a>
+<a href="admin-reports.html">Reports</a>
+<a href="admin-reviews.html">Reviews</a>
+<a href="index.html">Website</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="page-head">
+<div class="wrap">
+<span class="pill">PRIVATE ADMIN</span>
+<h1>Customer Enquiry Dashboard</h1>
+<p class="lead" style="margin-left:0">Sign in with your authorized SURYONIC ENERGY admin account.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap admin-shell">
+<div class="admin-panel">
+
+<div id="loginPanel" class="admin-form">
+<h2>Admin Login</h2>
+<form id="adminLoginForm">
+<label class="small" for="adminEmail">Email</label>
+<input class="field" id="adminEmail" type="email" autocomplete="username" required>
+<label class="small" for="adminPassword">Password</label>
+<input class="field" id="adminPassword" type="password" autocomplete="current-password" required>
+<button class="btn" id="loginButton" type="submit">Sign In</button>
+</form>
+<p id="loginMessage" class="small" role="status" aria-live="polite"></p>
+</div>
+
+<div id="dashboardPanel" class="admin-hidden">
+<div class="admin-toolbar">
+<div>
+<h2>Customer Enquiries</h2>
+<p class="small" id="adminWelcome"></p>
+</div>
+<div class="admin-actions">
+<button class="btn outline" id="refreshButton" type="button">Refresh</button>
+<button class="btn" id="logoutButton" type="button">Sign Out</button>
+</div>
+</div>
+
+<div class="report-box" id="businessSummaryBox">
+<strong>Today's Business Summary</strong>
+<p class="small">Aaj ke enquiries aur follow-ups, is mahine ke converted/installed enquiries ka deal value, aur total confirmed revenue.</p>
+<div class="stat-grid" style="margin:12px 0 0">
+<div class="stat"><b id="todayEnquiryCount">0</b><span>Today's New Enquiries</span></div>
+<div class="stat"><b id="todayFollowupCount">0</b><span>Today's Follow-ups</span></div>
+<div class="stat"><b id="monthDealValue">₹0</b><span>This Month's Deal Value*</span></div>
+<div class="stat"><b id="allTimeRevenue">₹0</b><span>Total Confirmed Revenue</span></div>
+</div>
+<p class="small">*Deal value is counted from enquiries created this month that are currently Converted or Installed.</p>
+</div>
+
+<div class="report-box" id="followupReminderBox">
+<strong>Follow-up Reminders</strong>
+<p class="small">Overdue, today's and next 7 days' customer follow-ups appear here automatically.</p>
+<p id="followupSummary" class="small">Loading reminders…</p>
+<div class="admin-table-wrap"><table class="admin-table">
+<thead><tr><th>Due date</th><th>Customer</th><th>Contact</th><th>Installation progress</th><th>Private notes</th></tr></thead>
+<tbody id="followupRows"><tr><td colspan="5">Loading…</td></tr></tbody>
+</table></div>
+</div>
+
+<div class="stat-grid">
+<div class="stat"><b id="totalCount">0</b><span>Total Enquiries</span></div>
+<div class="stat"><b id="newCount">0</b><span>New</span></div>
+<div class="stat"><b id="contactedCount">0</b><span>Contacted</span></div>
+<div class="stat"><b id="interestedCount">0</b><span>Interested</span></div>
+<div class="stat"><b id="convertedCount">0</b><span>Converted</span></div>
+<div class="stat"><b id="installedCount">0</b><span>Installed</span></div>
+<div class="stat"><b id="revenueCount">₹0</b><span>Total Revenue</span></div>
+</div>
+
+
+<div class="report-box" id="monthlySalesReport">
+<strong>Monthly Sales Report</strong>
+<p class="small">Pichhle 12 mahino ki enquiry, converted/installed customers aur deal value.</p>
+<div class="admin-table-wrap"><table class="admin-table" style="min-width:650px">
+<thead><tr><th>Month</th><th>Enquiries</th><th>Converted</th><th>Installed</th><th>Deal Value</th></tr></thead>
+<tbody id="monthlySalesRows"><tr><td colspan="5">Loading monthly report…</td></tr></tbody>
+</table></div>
+<p class="small">Note: Month enquiry receive hone ki date ke hisaab se hai. Converted/Installed count current status par based hai; actual installation month alag se track karne ke liye installation date field abhi available nahi hai.</p>
+</div>
+
+<div class="report-box">
+<strong>Date-wise Enquiry Report</strong>
+<p class="small">Select a date to see enquiries and confirmed deal value for that day.</p>
+<input class="field" type="date" id="reportDate">
+<p id="dateReport" class="small">Select a date.</p>
+</div>
+
+<p id="dashboardMessage" class="small" role="status" aria-live="polite"></p>
+
+<section class="quote-box" id="quotationSection">
+<h2>Create Customer Quotation</h2>
+<p class="small">Select an enquiry. Customer details and system size will fill automatically. Enter your selling price manually.</p>
+<div class="quote-grid">
+<div><label for="quoteCustomer">Customer enquiry</label><select class="field" id="quoteCustomer"><option value="">Select customer</option></select></div>
+<div><label for="quoteName">Customer name</label><input class="field" id="quoteName" readonly></div>
+<div><label for="quoteMobile">Mobile number</label><input class="field" id="quoteMobile" readonly></div>
+<div><label for="quoteCity">City / Village</label><input class="field" id="quoteCity" readonly></div>
+<div><label for="quoteKw">Solar system size (kW)</label><input class="field" id="quoteKw" type="number" min="1" max="20" step="1" value="1"></div>
+<div><label for="quotePrice">Quotation price (₹)</label><input class="field" id="quotePrice" type="number" min="1" step="1" placeholder="Enter total price"></div>
+<div><label for="quoteType">Customer / installation type</label><select class="field" id="quoteType"><option value="residential">Eligible residential (CAPEX)</option><option value="other">Commercial / RESCO / other</option></select></div>
+</div>
+<div class="quote-result"><div>Estimated government subsidy</div><strong id="quoteSubsidy">₹0</strong>
+<p id="quoteBreakdown" class="small">Select system size and eligibility type.</p>
+<div>Estimated customer cost after subsidy (subject to approval)</div><strong id="quoteNet">₹0</strong></div>
+<p class="quote-note">Important: Subsidy is an estimate for eligible Bihar residential CAPEX consumers only. It is paid to the customer's bank account after government approval and required verification; it is not an instant discount or guaranteed payment. Customer may need to pay the full installation price initially.</p>
+<div class="quote-actions"><button class="btn" id="generateQuoteButton" type="button">Generate PDF Quotation</button>
+<button class="btn outline" id="shareQuoteButton" type="button" disabled>Share PDF on WhatsApp</button></div>
+<p id="quoteMessage" class="small" role="status" aria-live="polite"></p></section>
+
+<section class="quote-box" id="quotationHistorySection">
+<h2>Saved Quotations</h2>
+<p class="small">Previously created quotations are stored here for later PDF download and WhatsApp sharing.</p>
+<p id="quotationHistoryMessage" class="small" role="status" aria-live="polite">Loading saved quotations…</p>
+<div class="admin-table-wrap"><table class="admin-table">
+<thead><tr><th>Date</th><th>Customer</th><th>System</th><th>Price</th><th>Est. subsidy</th><th>Actions</th></tr></thead>
+<tbody id="quotationHistoryRows"><tr><td colspan="6">Loading…</td></tr></tbody>
+</table></div>
+</section>
+<div class="admin-toolbar">
+<input class="field" id="searchEnquiries" type="search" placeholder="Search name, mobile or village">
+<span class="small">Newest enquiries appear first.</span>
+</div>
+
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead>
+<tr>
+<th>Customer</th>
+<th>Contact / WhatsApp</th>
+<th>Requirement</th>
+<th>Message</th>
+<th>Status / CRM Tracking</th>
+<th>Deal Amount / Action</th>
+</tr>
+</thead>
+<tbody id="enquiryRows">
+<tr><td colspan="6">Loading…</td></tr>
+</tbody>
+</table>
+</div>
+
+<hr style="margin:30px 0">
+<h2>Customer Reviews</h2>
+<p class="small">Approve customer reviews before they appear publicly.</p>
+<p id="reviewMessage" class="small" role="status" aria-live="polite"></p>
+
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead>
+<tr>
+<th>Customer</th>
+<th>Rating</th>
+<th>Review</th>
+<th>Photo</th>
+<th>Status / Action</th>
+</tr>
+</thead>
+<tbody id="reviewRows">
+<tr><td colspan="5">Loading reviews...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="admin.js?v=adminpages1"></script>
+</body>
+</html>
