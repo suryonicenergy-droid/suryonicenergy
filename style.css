@@ -464,3 +464,53 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 @media(prefers-reduced-motion:reduce){
  .hero-copy,.hero-photo-card,.hero-photo-card>img,.hero-photo-card:before,.hero-floating-chip{animation:none!important;transform:none!important;translate:none!important}
 }
+
+
+/* ===== HERO: USER-REQUESTED FULL-SCREEN SAME PHOTO ===== */
+.hero{
+  min-height:calc(100svh - 78px) !important;
+  padding:0 !important;
+  display:flex;
+  align-items:center;
+  background-image:
+    linear-gradient(90deg,rgba(3,16,34,.88) 0%,rgba(4,25,48,.70) 48%,rgba(4,25,48,.28) 100%),
+    url('assets/hero/suryonic-hero-home.webp') !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+}
+.hero:before{
+  background:linear-gradient(0deg,rgba(3,16,34,.22),transparent 45%),linear-gradient(90deg,rgba(3,16,34,.12),transparent) !important;
+  background-size:auto !important;
+  mask-image:none !important;
+}
+.hero>.wrap{
+  width:100%;
+  max-width:1240px;
+  padding-top:clamp(64px,9vh,110px) !important;
+  padding-bottom:clamp(64px,9vh,110px) !important;
+}
+.hero-layout{
+  display:block !important;
+  width:100%;
+}
+.hero-copy{
+  max-width:720px !important;
+  padding:clamp(24px,4vw,46px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:28px;
+  background:linear-gradient(110deg,rgba(4,21,43,.72),rgba(4,28,48,.28));
+  box-shadow:0 24px 70px rgba(0,0,0,.2);
+  backdrop-filter:blur(5px);
+}
+.hero-visual{display:none !important}
+@media(max-width:900px){
+  .hero{min-height:calc(100svh - 70px) !important;background-position:58% center !important}
+  .hero>.wrap{padding-top:52px !important;padding-bottom:52px !important}
+  .hero-copy{max-width:100% !important}
+}
+@media(max-width:600px){
+  .hero{min-height:calc(100svh - 64px) !important;background-position:58% center !important}
+  .hero-copy{padding:23px 19px;border-radius:22px;background:rgba(4,21,43,.68)}
+  .hero h1{font-size:clamp(35px,9vw,46px) !important}
+}
