@@ -334,7 +334,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 /* ===== HOMEPAGE HERO: PREMIUM SOLAR BRAND FINISH ===== */
 .hero{
  min-height:clamp(650px,49vw,760px);
- background-image:linear-gradient(100deg,rgba(4,19,39,.97) 0%,rgba(5,34,65,.91) 43%,rgba(5,40,58,.58) 100%),url('assets/projects/aurangabad-5kw.jpg');
+ background-image:linear-gradient(100deg,rgba(4,19,39,.97) 0%,rgba(5,34,65,.91) 43%,rgba(5,40,58,.58) 100%),url('assets/hero/suryonic-hero-home.webp');
  background-position:center,center 48%;
 }
 .hero:before{
