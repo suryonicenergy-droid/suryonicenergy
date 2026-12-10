@@ -673,3 +673,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
  .hero:after{animation:none!important}
  .hero .hero-pill,.hero .eyebrow,.hero h1,.hero p,.hero .btn,.hero-trust{animation:none!important;opacity:1!important;transform:none!important}
 }
+
+
+/* Solar journey CTA: give the secondary action a confident filled treatment */
+.cta .btn.outline{background:linear-gradient(115deg,#1769c2,#248bd8);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:0 10px 24px rgba(5,24,49,.24)}
+.cta .btn.outline:hover{background:linear-gradient(115deg,#0f57a8,#1878c5);box-shadow:0 14px 30px rgba(5,24,49,.32)}
+.cta .btn.outline:focus-visible{outline:3px solid rgba(255,211,108,.9);outline-offset:3px}
