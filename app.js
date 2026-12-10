@@ -219,7 +219,7 @@ async function showApprovedReviews() {
             </div>
           `;
         }).join('')
-      : '<div class="notice">Customer reviews will appear here after approval.</div>';
+      : '<div class="review-empty"><span class="review-empty-icon">★</span><h3>Be the first to share your experience</h3><p>No customer reviews have been published yet. If you have received service from SURYONIC ENERGY, your honest feedback can help others make an informed decision.</p><a class="btn primary" href="reviews.html">Share Your Experience</a></div>';
 
   } catch (err) {
     console.error('Loading reviews failed:', err);
