@@ -329,3 +329,65 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .review-grid .review p{color:#425b70;line-height:1.75}
 .review-grid .review-photo{width:100%;max-height:210px;object-fit:cover;border-radius:13px;margin-top:13px}
 @media(max-width:600px){.review-trust-row{gap:7px}.review-trust-row span{font-size:11px;padding:8px 10px}.review-empty{border-radius:19px}.review-grid .review{padding:18px}}
+
+
+/* ===== HOMEPAGE HERO: PREMIUM SOLAR BRAND FINISH ===== */
+.hero{
+ min-height:clamp(650px,49vw,760px);
+ background-image:linear-gradient(100deg,rgba(4,19,39,.97) 0%,rgba(5,34,65,.91) 43%,rgba(5,40,58,.58) 100%),url('assets/projects/aurangabad-5kw.jpg');
+ background-position:center,center 48%;
+}
+.hero:before{
+ background:radial-gradient(ellipse at 83% 15%,rgba(255,190,76,.23),transparent 27%),
+ linear-gradient(115deg,rgba(3,18,38,.18),transparent 62%);
+}
+.hero>.wrap{padding-top:clamp(54px,6vw,82px);padding-bottom:clamp(54px,6vw,82px)}
+.hero-layout{grid-template-columns:minmax(0,1.02fr) minmax(330px,.98fr);gap:clamp(30px,4vw,64px)}
+.hero-copy{max-width:700px}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,211,107,.42);color:#ffe1a0;letter-spacing:.055em}
+.hero-pill-dot{width:8px;height:8px;border-radius:50%;background:#ffc34e;box-shadow:0 0 0 5px rgba(255,195,78,.14)}
+.hero .eyebrow{margin:25px 0 12px;color:#ffd477;letter-spacing:.22em}
+.hero h1{font-size:clamp(42px,5vw,67px);line-height:1.04;max-width:720px;letter-spacing:-.052em}
+.hero h1 em{font-style:normal;color:#ffd06c}
+.hero-copy>p{max-width:590px;color:#e1eaf4;font-size:clamp(16px,1.4vw,18px);line-height:1.78}
+.hero-actions{gap:13px}
+.hero .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;padding:15px 20px;font-weight:850}
+.hero .btn.primary{background:linear-gradient(120deg,#ffbd43,#ffe19a);color:#142a43;box-shadow:0 13px 30px rgba(255,184,54,.23)}
+.hero .btn.outline{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.38);color:#fff;backdrop-filter:blur(10px)}
+.hero-trust{margin-top:28px;gap:9px}
+.hero-trust span{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.075);color:#edf5fc;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}
+.hero-visual{padding:8px 4px 22px}
+.hero-photo-card{padding:10px;border-radius:27px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);box-shadow:0 30px 80px rgba(0,0,0,.34);backdrop-filter:blur(12px);transform:rotate(1deg);transition:transform .55s ease,box-shadow .55s ease}
+.hero-photo-card:hover{transform:rotate(0) translateY(-5px);box-shadow:0 38px 90px rgba(0,0,0,.4)}
+.hero-photo-card>img{height:clamp(285px,34vw,435px);border-radius:19px;object-position:center;filter:saturate(1.08) contrast(1.035)}
+.hero-photo-caption{padding:15px 9px 6px;display:flex;align-items:center}
+.hero-photo-caption strong{font-size:14px;letter-spacing:.01em}
+.hero-photo-caption span{font-size:11px;color:#d9e8f6}
+.hero-floating-chip{left:-22px;bottom:61px;padding:14px 18px;border:1px solid rgba(255,255,255,.7);border-radius:15px;box-shadow:0 17px 42px rgba(0,0,0,.25);animation:heroChipFloat 4.5s ease-in-out infinite}
+.hero-floating-chip small{margin-top:4px}
+.hero-sun{right:-8px;top:-22px;width:65px;height:65px;opacity:.9}
+@keyframes heroChipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:900px){
+ .hero{min-height:auto;background-position:center,58% center}
+ .hero-layout{grid-template-columns:1fr;gap:36px}
+ .hero-copy{max-width:760px}
+ .hero-visual{width:min(100%,680px);margin:0 auto;padding:0 8px 26px}
+ .hero-photo-card>img{height:clamp(260px,52vw,390px)}
+ .hero-floating-chip{left:-5px;bottom:44px}
+}
+@media(max-width:600px){
+ .hero>.wrap{padding-top:45px;padding-bottom:42px}
+ .hero h1{font-size:clamp(37px,10.5vw,48px);line-height:1.06}
+ .hero-copy>p{font-size:15px;line-height:1.72}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero .btn{width:100%;margin:0;min-height:50px}
+ .hero-trust{display:grid;grid-template-columns:1fr;gap:7px;margin-top:20px}
+ .hero-trust span{font-size:11px}
+ .hero-visual{padding:0 4px 25px}
+ .hero-photo-card{transform:none;border-radius:22px}
+ .hero-photo-card>img{height:245px;border-radius:15px}
+ .hero-photo-caption{align-items:flex-start;flex-direction:column;gap:4px}
+ .hero-floating-chip{left:-3px;bottom:30px;padding:11px 13px}
+ .hero-sun{width:48px;height:48px;right:-4px;top:-15px}
+}
+@media(prefers-reduced-motion:reduce){.hero-floating-chip{animation:none}.hero-photo-card{transition:none}}
