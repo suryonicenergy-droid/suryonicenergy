@@ -1,7 +1,90 @@
-<!DOCTYPE html>
-<html lang="en-IN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Solar Calculator | Estimate Your Solar System Size | SURYONIC ENERGY</title><link href="style.css" rel="stylesheet"/><meta content="Estimate a suitable solar system size from electricity consumption and explore solar requirements with SURYONIC ENERGY in Nabinagar and Aurangabad, Bihar." name="description"/><meta content="solar calculator Bihar, solar system size calculator, rooftop solar calculator, solar kW calculator Nabinagar" name="keywords"/><meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/><meta content="SURYONIC ENERGY" name="author"/><meta content="#0b2b4b" name="theme-color"/><link href="https://suryonicenergy-droid.github.io/suryonicenergy/calculator.html" rel="canonical"/><meta content="website" property="og:type"/><meta content="Solar Calculator | Estimate Your Solar System Size | SURYONIC ENERGY" property="og:title"/><meta content="Estimate a suitable solar system size from electricity consumption and explore solar requirements with SURYONIC ENERGY in Nabinagar and Aurangabad, Bihar." property="og:description"/><meta content="https://suryonicenergy-droid.github.io/suryonicenergy/calculator.html" property="og:url"/><meta content="https://suryonicenergy-droid.github.io/suryonicenergy/assets/logo.png" property="og:image"/><meta content="SURYONIC ENERGY" property="og:site_name"/><meta content="en_IN" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="Solar Calculator | Estimate Your Solar System Size | SURYONIC ENERGY" name="twitter:title"/><meta content="Estimate a suitable solar system size from electricity consumption and explore solar requirements with SURYONIC ENERGY in Nabinagar and Aurangabad, Bihar." name="twitter:description"/><meta content="https://suryonicenergy-droid.github.io/suryonicenergy/assets/logo.png" name="twitter:image"/><link href="assets/logo.png" rel="icon" type="image/png"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://suryonicenergy-droid.github.io/suryonicenergy/#business","name":"SURYONIC ENERGY","url":"https://suryonicenergy-droid.github.io/suryonicenergy/","logo":"https://suryonicenergy-droid.github.io/suryonicenergy/assets/logo.png","image":"https://suryonicenergy-droid.github.io/suryonicenergy/assets/logo.png","description":"Residential, commercial and rooftop solar installation services in Nabinagar, Aurangabad, Bihar.","telephone":"+91-8797711255","email":"suryonicenergy@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Nabinagar","addressRegion":"Bihar","addressCountry":"IN","postalCode":"824301"},"areaServed":[{"@type":"City","name":"Nabinagar"},{"@type":"AdministrativeArea","name":"Aurangabad, Bihar"}],"priceRange":"₹₹"}</script></head><body><header><div class="wrap nav"><a href="index.html"><img alt="SURYONIC ENERGY Logo" class="brand-logo" loading="lazy" src="assets/logo.png"/></a><button class="hamb">☰</button><nav class="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="pm-surya-ghar.html">PM Surya Ghar</a><a class="active" href="calculator.html">Calculator</a><a href="projects.html">Projects</a><a href="pricing.html">Pricing</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="admin.html">Admin Login</a></nav></div></header><main><section class="page-head"><div class="wrap"><span class="pill">SOLAR CALCULATOR</span><h1>Estimate Your Solar Size</h1><p class="lead" style="margin-left:0">Enter approximate monthly electricity consumption for a quick indicative recommendation.</p></div></section><section class="section"><div class="wrap" style="max-width:720px"><div class="contact-box"><label>Monthly electricity consumption (units)</label><label for="units">Monthly electricity consumption (units)</label><input class="field" id="units" min="1" max="750" step="1" inputmode="numeric" placeholder="Example: 300" type="number"/><p class="small">Enter the total units shown on your latest electricity bill. The estimate uses a simple 150-units-per-kW planning guide.</p><button class="btn" onclick="calcSolar()">Calculate →</button><div class="calc-result" id="calcResult" style="margin-top:25px">Enter monthly units to calculate.</div><div class="notice" style="margin-top:20px">This is an indicative calculator, not a final engineering design. Final kW sizing depends on site, roof, load, shading and generation assessment.</div></div></div></section></main><footer><div class="wrap"><div class="legal">© 2026 Suryonic Energy. All Rights Reserved.</div></div></footer><script src="app.js"></script>
-<!-- Anonymous website analytics; does not affect page layout or existing features -->
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Calculator | Quick & Advanced Solar Estimates | SURYONIC ENERGY</title>
+<meta name="description" content="Estimate rooftop solar system size, indicative project cost, subsidy guidance and potential savings with the SURYONIC ENERGY solar calculator in Bihar.">
+<meta name="keywords" content="solar calculator Bihar, rooftop solar calculator, solar savings calculator, PM Surya Ghar calculator, Nabinagar solar">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="SURYONIC ENERGY"><meta name="theme-color" content="#071b36">
+<link rel="canonical" href="https://suryonicenergy-droid.github.io/suryonicenergy/calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Solar Calculator | SURYONIC ENERGY">
+<meta property="og:description" content="Plan your rooftop solar system with Quick and Advanced estimates.">
+<meta property="og:url" content="https://suryonicenergy-droid.github.io/suryonicenergy/calculator.html">
+<meta property="og:image" content="https://suryonicenergy-droid.github.io/suryonicenergy/assets/logo.png">
+<link rel="icon" href="assets/logo.png" type="image/png"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator-v2.css?v=1">
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="index.html"><img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png"></a>
+<button class="hamb" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="pm-surya-ghar.html">PM Surya Ghar</a><a class="active" href="calculator.html">Calculator</a><a href="projects.html">Projects</a><a href="pricing.html">Pricing</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="admin.html">Admin Login</a></nav>
+</div></header>
+<main>
+<section class="page-head calc-hero"><div class="wrap">
+<span class="pill">SMART SOLAR PLANNING</span><h1>Find the Right Solar System for Your Home</h1>
+<p class="lead" style="margin-left:0">Get a quick estimate or explore a more detailed rooftop solar plan — with clear assumptions and no obligation.</p>
+<div class="calc-trust"><span>✓ Quick estimate</span><span>✓ Detailed planning</span><span>✓ Free consultation</span></div>
+</div></section>
+<section class="section calc-section"><div class="wrap">
+<div class="calc-intro"><div><span class="calc-kicker">SOLAR CALCULATOR</span><h2>How would you like to calculate?</h2><p class="small">Choose a simple estimate or provide more details for a tailored planning view.</p></div>
+<div class="calc-mode-switch" role="tablist" aria-label="Calculator mode">
+<button type="button" class="calc-mode active" id="quickModeBtn" role="tab" aria-selected="true" aria-controls="quickPanel">⚡ Quick Calculator</button>
+<button type="button" class="calc-mode" id="advancedModeBtn" role="tab" aria-selected="false" aria-controls="advancedPanel">☼ Advanced Calculator</button>
+</div></div>
+<div class="calc-panel" id="quickPanel" role="tabpanel" aria-labelledby="quickModeBtn">
+<div class="calc-panel-head"><div><span class="calc-step">01 · QUICK ESTIMATE</span><h3>Start with your electricity usage</h3><p>Enter the average monthly units from your electricity bill.</p></div><div class="calc-panel-icon">⚡</div></div>
+<div class="calc-input-grid">
+<div class="calc-field"><label for="quickUnits">Monthly electricity consumption <b>(units)</b></label><input class="field" id="quickUnits" type="number" min="1" max="750" step="1" inputmode="numeric" placeholder="e.g. 300" required><small>Use the units (kWh) shown on your bill.</small></div>
+<div class="calc-field"><label for="quickBill">Monthly electricity bill <b>(₹, optional)</b></label><input class="field" id="quickBill" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2500"><small>Helps estimate potential bill savings.</small></div>
+<div class="calc-field"><label for="quickState">Installation state</label><select class="field" id="quickState"><option value="Bihar" selected>Bihar</option><option value="Other">Other state</option></select><small>State support, if any, depends on current rules.</small></div>
+</div>
+<button class="btn calc-primary" type="button" id="quickCalculate">Calculate My Solar Plan <span>→</span></button>
+</div>
+<div class="calc-panel" id="advancedPanel" role="tabpanel" aria-labelledby="advancedModeBtn" hidden>
+<div class="calc-panel-head"><div><span class="calc-step">01 · DETAILED PLANNING</span><h3>Tell us more about your home</h3><p>Additional details help identify practical system and roof considerations.</p></div><div class="calc-panel-icon">⌂</div></div>
+<div class="calc-input-grid">
+<div class="calc-field"><label for="advancedUnits">Monthly electricity consumption <b>(units)</b></label><input class="field" id="advancedUnits" type="number" min="1" max="750" step="1" inputmode="numeric" placeholder="e.g. 300" required></div>
+<div class="calc-field"><label for="advancedBill">Monthly electricity bill <b>(₹)</b></label><input class="field" id="advancedBill" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2500"></div>
+<div class="calc-field"><label for="advancedTariff">Average electricity tariff <b>(₹ / unit, optional)</b></label><input class="field" id="advancedTariff" type="number" min="0" max="100" step="0.01" placeholder="e.g. 7.50"></div>
+<div class="calc-field"><label for="advancedRoofArea">Available roof area <b>(sq. ft.)</b></label><input class="field" id="advancedRoofArea" type="number" min="0" step="1" placeholder="e.g. 350"></div>
+<div class="calc-field"><label for="advancedRoofType">Roof type</label><select class="field" id="advancedRoofType"><option value="RCC">RCC / Concrete</option><option value="Tin shed">Tin shed / Metal</option><option value="Other">Other</option></select></div>
+<div class="calc-field"><label for="advancedSystem">Solar system preference</label><select class="field" id="advancedSystem"><option value="On-Grid">On-Grid</option><option value="Hybrid">Hybrid</option><option value="Off-Grid">Off-Grid</option><option value="Not sure">Not sure — advise me</option></select></div>
+<div class="calc-field"><label for="advancedDirection">Roof direction</label><select class="field" id="advancedDirection"><option value="South">South</option><option value="East">East</option><option value="West">West</option><option value="North">North</option><option value="Multiple directions">Multiple directions</option><option value="Not sure">Not sure</option></select></div>
+<div class="calc-field"><label for="advancedShade">Shading on roof</label><select class="field" id="advancedShade"><option value="None">No noticeable shade</option><option value="Partial">Partial shade</option><option value="Heavy">Heavy shade</option><option value="Not sure">Not sure</option></select></div>
+<div class="calc-field"><label for="advancedPhase">Electricity connection</label><select class="field" id="advancedPhase"><option value="Single Phase">Single Phase</option><option value="Three Phase">Three Phase</option><option value="Not sure">Not sure</option></select></div>
+<div class="calc-field"><label for="advancedState">Installation state</label><select class="field" id="advancedState"><option value="Bihar" selected>Bihar</option><option value="Other">Other state</option></select></div>
+<div class="calc-field"><label for="advancedEligibility">Customer category</label><select class="field" id="advancedEligibility"><option value="Residential CAPEX">Residential — own investment (CAPEX)</option><option value="Not sure">Not sure — check eligibility</option><option value="Commercial">Commercial / business</option></select></div>
+<label class="calc-check"><input type="checkbox" id="backupRequired"><span><strong>Backup during power cuts is important</strong><small>We will flag that a battery / hybrid design may need a separate quote.</small></span></label>
+</div>
+<button class="btn calc-primary" type="button" id="advancedCalculate">Calculate Detailed Solar Plan <span>→</span></button>
+</div>
+<div id="calcError" class="calc-error" role="alert" hidden></div>
+<section class="calc-results" id="calcResults" aria-live="polite" hidden>
+<div class="calc-results-head"><div><span class="calc-step">02 · YOUR ESTIMATE</span><h2>Your Solar Plan</h2><p class="small" id="resultSubtitle">An indicative planning estimate based on the information entered.</p></div><span class="calc-indicative">Indicative estimate</span></div>
+<div class="calc-metrics" id="calcMetrics"></div>
+<div class="calc-details-grid"><article class="calc-detail-card"><h3>Cost & subsidy guidance</h3><div id="costBreakdown"></div></article><article class="calc-detail-card"><h3>Roof & system assessment</h3><div id="roofBreakdown"></div></article></div>
+<div class="calc-savings-card" id="savingsBreakdown"></div>
+<div class="calc-actions"><button class="btn" type="button" id="downloadPdf">↓ Download Solar Report (PDF)</button><a class="btn outline" id="resultWhatsApp" href="https://wa.me/918797711255" target="_blank" rel="noopener">Continue on WhatsApp ↗</a></div>
+<div class="calc-lead-box" id="calcLeadBox">
+<div><span class="calc-step">03 · FREE CONSULTATION</span><h3>Get a detailed quotation from our team</h3><p class="small">Share your contact details only if you want us to follow up. Your calculator inputs will be attached to the enquiry.</p></div>
+<form id="calculatorLeadForm" class="calc-lead-form">
+<div class="calc-lead-grid"><div><label for="leadName">Your name *</label><input class="field" id="leadName" name="name" maxlength="100" autocomplete="name" required placeholder="Full name"></div><div><label for="leadMobile">Mobile number *</label><input class="field" id="leadMobile" name="mobile" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" required placeholder="10-digit mobile number"></div><div><label for="leadEmail">Email (optional)</label><input class="field" id="leadEmail" name="email" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com"></div><div><label for="leadCity">City / Village (optional)</label><input class="field" id="leadCity" name="city" maxlength="120" autocomplete="address-level2" placeholder="e.g. Nabinagar"></div></div>
+<label class="calc-consent"><input type="checkbox" id="leadConsent" required><span>I agree that SURYONIC ENERGY may contact me about this solar enquiry. *</span></label>
+<button class="btn calc-primary" id="submitCalculatorLead" type="submit">Send Enquiry & Continue to WhatsApp →</button><p class="small" id="leadMessage" role="status" aria-live="polite"></p>
+</form></div>
+<p class="calc-disclaimer">Important: This tool provides indicative estimates only, not an engineering design, final quotation, subsidy sanction or guaranteed savings. Final capacity, generation, roof suitability, pricing and financial assistance depend on site inspection, applicable DISCOM / government rules, equipment, tariff and approval.</p>
+</section>
+<div class="calc-how"><div><span class="calc-step">A CLEAR STARTING POINT</span><h2>Designed to help you plan — not promise what cannot be guaranteed.</h2></div><div class="calc-how-points"><p>✓ Package prices shown are the existing website prices and remain indicative.</p><p>✓ Subsidy is shown only as guidance for potentially eligible residential on-grid CAPEX systems.</p><p>✓ A site assessment is required before confirming roof layout, system design and final cost.</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="legal">© 2026 Suryonic Energy. All Rights Reserved. · <a href="privacy.html">Privacy Policy</a></div></div></footer>
+<script src="app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="calculator-v2.js?v=1"></script>
+<!-- Anonymous website analytics; does not affect page layout or existing features -->
 <script src="website-analytics.js?v=1" defer></script>
 </body></html>
