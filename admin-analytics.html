@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURYONIC ENERGY | Website Analytics</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin-premium.css?v=4">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="website-analytics.css?v=1">
+</head>
+<body class="admin-page-tools">
+<header><div class="wrap nav">
+<a href="index.html"><img alt="SURYONIC ENERGY Logo" class="brand-logo" src="assets/logo.png"></a>
+<nav class="menu admin-nav">
+<a href="admin.html">Dashboard</a><a href="admin-customers.html">Customers</a><a href="admin-quotations.html">Quotations</a><a href="admin-followups.html">Follow-ups</a><a href="site-visits.html">Site Visits</a><a href="payment-receipts.html">Payment Receipts</a><a href="admin-reports.html">Reports</a><a href="admin-reviews.html">Reviews</a><a href="admin-analytics.html" aria-current="page">Website Analytics</a><a href="index.html">Website</a>
+</nav></div></header>
+<main><section class="page-head"><div class="wrap"><span class="pill">PRIVATE ADMIN</span><h1>Website Analytics</h1><p class="lead" style="margin-left:0">Anonymous visitor activity and page performance for SURYONIC ENERGY.</p></div></section>
+<section class="section"><div class="wrap analytics-shell">
+<div class="analytics-panel" id="loginPanel"><h2>Admin Login</h2><form id="loginForm" class="analytics-login"><label>Email<input class="field" id="email" type="email" required autocomplete="username"></label><label>Password<input class="field" id="password" type="password" required autocomplete="current-password"></label><button class="btn" id="loginButton" type="submit">Sign In</button></form><p id="loginMessage" class="analytics-message" role="status"></p></div>
+<div id="analyticsApp" hidden>
+<div class="analytics-toolbar"><div><h2>Visitor Overview</h2><p class="small" id="lastUpdated">Loading analytics…</p></div><div class="analytics-actions"><select class="field" id="range"><option value="today">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time (latest 5,000 events)</option></select><button class="btn outline" id="refresh" type="button">Refresh</button><button class="btn" id="logout" type="button">Sign Out</button></div></div>
+<div class="analytics-stats">
+<article><span>Visitors</span><strong id="visitors">—</strong><small>Unique browsers in selected period</small></article>
+<article><span>Page Views</span><strong id="views">—</strong><small>Total pages opened</small></article>
+<article><span>Live Visitors</span><strong id="live">—</strong><small>Active in the last 5 minutes</small></article>
+<article><span>Sessions</span><strong id="sessions">—</strong><small>Browsing sessions</small></article>
+</div>
+<div class="analytics-panel"><div class="analytics-section-head"><div><h2>Visitor Trend</h2><p class="small">Daily unique visitors and page views</p></div></div><div id="trend" class="analytics-chart" aria-label="Daily visitor trend"></div></div>
+<div class="analytics-columns">
+<div class="analytics-panel"><h2>Top Pages</h2><p class="small">Pages receiving the most views</p><div id="pages"></div></div>
+<div class="analytics-panel"><h2>Traffic Sources</h2><p class="small">Based on referring websites</p><div id="sources"></div></div>
+</div>
+<p id="dataMessage" class="analytics-message" role="status"></p>
+<div class="analytics-note"><strong>Data notes</strong><p>Visitors are estimated using an anonymous browser ID stored on the visitor's device. Clearing browser storage or changing devices can count the same person again. Live visitors means activity recorded in the last 5 minutes. City-level location is not collected in this privacy-friendly version; exact city reporting needs a separately configured analytics provider such as Google Analytics 4.</p></div>
+</div></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="website-analytics-admin.js?v=1"></script>
+</body></html>
