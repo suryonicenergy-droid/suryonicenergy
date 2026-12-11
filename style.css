@@ -679,3 +679,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .cta .btn.outline{background:linear-gradient(115deg,#1769c2,#248bd8);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:0 10px 24px rgba(5,24,49,.24)}
 .cta .btn.outline:hover{background:linear-gradient(115deg,#0f57a8,#1878c5);box-shadow:0 14px 30px rgba(5,24,49,.32)}
 .cta .btn.outline:focus-visible{outline:3px solid rgba(255,211,108,.9);outline-offset:3px}
+
+/* Bihar solar subsidy homepage poster */
+.subsidy-poster-section{background:linear-gradient(180deg,#f3fbf7,#fff)}.subsidy-poster-img{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto 22px;border-radius:22px;box-shadow:0 20px 55px rgba(8,42,85,.18);border:1px solid #dce9e3}.subsidy-poster-link{display:block;max-width:1000px;margin:0 auto}.subsidy-poster-section .small{max-width:900px;margin:0 auto 18px}@media(max-width:600px){.subsidy-poster-img{border-radius:14px}.subsidy-poster-section h2{font-size:30px}}
