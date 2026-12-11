@@ -21,7 +21,7 @@ function mode(name){
 }
 function subsidy(kw,state,system,category){
  if(system!=='On-Grid'||category==='Commercial')return {central:0,bihar:0,total:0,note:'Subsidy is not estimated for this system/category selection. Confirm applicable scheme rules with the relevant authority.'};
- const eligibleCategory=category==='Residential CAPEX'||category==='Not sure';
+ const eligibleCategory=category==='Residential CAPEX';
  if(!eligibleCategory)return {central:0,bihar:0,total:0,note:'Eligibility must be checked before any subsidy can be estimated.'};
  const central=Math.min(kw,2)*30000+(kw>2?Math.min(kw-2,1)*18000:0);
  const biharWindow=new Date()<=new Date('2027-03-31T23:59:59+05:30');
@@ -41,7 +41,7 @@ function calculate(modeName){
  const tariffInput=advanced?num($('advancedTariff').value):0;
  const tariff=tariffInput>0?tariffInput:(bill>0?bill/units:0);
  const system=advanced?$('advancedSystem').value:'On-Grid';
- const effectiveSystem=system==='Not sure'?'On-Grid':system;
+ const effectiveSystem=system;
  const category=advanced?$('advancedEligibility').value:'Residential CAPEX';
  const kw=Math.max(1,Math.ceil(units/150));
  const pack=packages[kw]||null;
