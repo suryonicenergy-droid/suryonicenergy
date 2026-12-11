@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" role="img" aria-labelledby="title desc">
+<title id="title">Premium rooftop solar home</title><desc id="desc">A modern luxury home with blue rooftop solar panels, landscaped garden and bright clear sky.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0784dc"/><stop offset=".52" stop-color="#8dd5fa"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fffde5"/><stop offset=".24" stop-color="#fff6bd"/><stop offset=".58" stop-color="#ffe59a" stop-opacity=".55"/><stop offset="1" stop-color="#fff2b5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce7ee"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#173b60"/><stop offset=".45" stop-color="#75b9d8"/><stop offset="1" stop-color="#16314d"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#324d66"/><stop offset="1" stop-color="#172e48"/></linearGradient>
+ <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#7fcb51"/><stop offset="1" stop-color="#176e31"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#14529b"/><stop offset=".5" stop-color="#087ac4"/><stop offset="1" stop-color="#082e68"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+ <pattern id="cells" width="76" height="48" patternUnits="userSpaceOnUse"><path d="M0 0H76M0 0V48M38 0V48" fill="none" stroke="#9ed8f6" stroke-width="2" opacity=".75"/></pattern>
+ <clipPath id="roofClip"><path d="M640 424 1235 175 1668 340 1075 584Z"/></clipPath>
+</defs>
+<rect width="1800" height="1050" fill="url(#sky)"/>
+<circle cx="575" cy="220" r="260" fill="url(#sun)"/><circle cx="575" cy="220" r="54" fill="#fff9d9" opacity=".9"/>
+<g fill="#fff" opacity=".38"><path d="M70 180q65-62 133 0 55-35 105 15-68 31-138 10-52 30-100-25Z"/><path d="M1170 125q68-60 133 0 55-35 110 12-70 38-140 13-55 31-103-25Z"/><path d="M1430 250q55-45 110 0 45-25 85 15-55 27-115 12-42 20-80-27Z"/></g>
+<path d="M0 580q230-120 450-55t410-5q200-80 390-5t550-35v570H0Z" fill="#b3dca1" opacity=".52"/>
+<ellipse cx="1190" cy="890" rx="700" ry="85" fill="#244d39" opacity=".25" filter="url(#shadow)"/>
+<!-- garden trees -->
+<g><path d="M1480 580v245h38V580" fill="#76543a"/><g fill="#267d43"><circle cx="1500" cy="520" r="105"/><circle cx="1435" cy="570" r="70"/><circle cx="1560" cy="590" r="83"/><circle cx="1515" cy="445" r="70"/></g><path d="M1685 625v210h28V625" fill="#76543a"/><g fill="#368c48"><circle cx="1695" cy="580" r="75"/><circle cx="1645" cy="620" r="55"/><circle cx="1745" cy="620" r="56"/></g></g>
+<!-- house shadow and structure -->
+<path d="M510 850 610 490 1130 310 1690 490 1780 855Z" fill="#31516a" opacity=".18"/>
+<path d="M675 520 1125 330 1660 492V850H675Z" fill="url(#wall)" stroke="#c4d2dc" stroke-width="7"/>
+<path d="M675 520 1125 330 1660 492 1660 542 1125 385 675 572Z" fill="url(#roof)"/>
+<!-- left wing -->
+<path d="M530 570 830 430 1110 525V885H530Z" fill="#f8fbfd" stroke="#d4e0e7" stroke-width="7"/>
+<path d="M490 568 824 405 1150 510 1115 553 825 466 535 615Z" fill="url(#roof)"/>
+<!-- solar panel roof array -->
+<path d="M640 424 1235 175 1668 340 1075 584Z" fill="url(#panel)" stroke="#d8e7f1" stroke-width="9"/>
+<g clip-path="url(#roofClip)"><path d="M640 424 1235 175 1668 340 1075 584Z" fill="url(#cells)"/><path d="M650 432 1238 188 1650 346" fill="none" stroke="#c7e9ff" stroke-width="5" opacity=".7"/></g>
+<path d="M640 424 1075 584 1668 340" fill="none" stroke="#e9f6ff" stroke-width="9"/>
+<!-- balcony and glazing -->
+<g stroke="#d2e0e8" stroke-width="9"><path d="M710 630h860M710 630v-80M1570 630v-90"/></g>
+<g fill="url(#glass)" stroke="#e9f1f5" stroke-width="10"><rect x="760" y="555" width="250" height="245"/><rect x="1040" y="555" width="230" height="245"/><rect x="1300" y="570" width="250" height="230"/><rect x="560" y="635" width="170" height="250"/></g>
+<g stroke="#e6f1f7" stroke-width="8"><path d="M885 555v245M1155 555v245M1425 570v230M645 635v250"/></g>
+<!-- warm interior glow -->
+<g fill="#ffd58a" opacity=".35"><rect x="780" y="570" width="90" height="210"/><rect x="1060" y="570" width="75" height="210"/><rect x="1320" y="585" width="85" height="195"/></g>
+<!-- balcony rail -->
+<path d="M700 632h880M700 632v-62M1580 632v-62" stroke="#eef6fb" stroke-width="8" fill="none"/><path d="M735 572v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60m65-60v60" stroke="#e5f2f8" stroke-width="4"/>
+<!-- lower facade and garden -->
+<path d="M500 855h1190v48H500Z" fill="#e6edf1"/><path d="M0 870q400-60 750-10t1050-10v200H0Z" fill="url(#lawn)"/>
+<path d="M0 935q420-70 770-18t1030-28" fill="none" stroke="#b6e67e" stroke-width="9" opacity=".65"/>
+<g fill="#fff" opacity=".8"><circle cx="590" cy="875" r="9"/><circle cx="620" cy="900" r="7"/><circle cx="1620" cy="890" r="8"/><circle cx="1660" cy="915" r="7"/></g>
+<g fill="#267b3c"><circle cx="555" cy="840" r="35"/><circle cx="605" cy="850" r="28"/><circle cx="1600" cy="840" r="32"/><circle cx="1650" cy="850" r="26"/></g>
+<g fill="#f7d66d"><circle cx="575" cy="833" r="8"/><circle cx="620" cy="850" r="7"/><circle cx="1580" cy="843" r="8"/><circle cx="1660" cy="851" r="7"/></g>
+<!-- foreground subtle foliage -->
+<g fill="#1e773e" opacity=".95"><path d="M0 1050q45-160 95-190-20 105 28 190Z"/><path d="M1800 1050q-55-150-105-180 25 100-25 180Z"/></g>
+</svg>
